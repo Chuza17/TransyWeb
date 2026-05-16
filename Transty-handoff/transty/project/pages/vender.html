@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vender ticket · TransY</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body data-requires-auth="true">
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="agenda.html" class="link">Agenda</a>
+  <a href="conciertos.html" class="link">Conciertos</a>
+  <a href="mi-transy.html" class="link">Mi TransY</a>
+  <a href="vender.html" class="link on">Vender</a>
+  <div style="flex:1"></div>
+  <a href="admin.html" class="btn ghost sm" data-admin-show hidden>Admin</a>
+  <button class="btn ghost sm" type="button" data-logout>Salir</button>
+</div></nav>
+
+<div class="wrap" style="padding:28px 28px;display:grid;grid-template-columns:1fr 380px;gap:30px">
+  <div>
+    <div class="eyebrow">publicar listing</div>
+    <h1 class="h-display" style="font-size:clamp(38px,5vw,56px);margin:6px 0 0;line-height:1.05">Vende tu ticket.</h1>
+    <div class="sm muted mt-s">Tarda 2 minutos. Te pagamos 24h después del evento.</div>
+
+    <div class="row gap-s mt-l">
+      <span class="chip dark sm">1 · evento</span>
+      <span class="chip sm">2 · ticket</span>
+      <span class="chip sm">3 · precio</span>
+      <span class="chip sm">4 · revisar</span>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px">
+      <div class="eyebrow" style="margin-bottom:10px">¿a qué evento vas a vender?</div>
+      <div class="field-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input placeholder="busca artista, equipo, venue…" value="Bad Bunny"></div>
+      <div class="col gap-s mt">
+        <label class="row sb" style="padding:14px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;background:#fdfcf5">
+          <div class="row" style="gap:12px"><input type="radio" name="e" checked><div><b>Bad Bunny · Most Wanted Tour</b><div class="sm muted">SAT 14 JUN · Estadio Nacional · San José</div></div></div>
+          <span class="chip sm">312 listings activos</span>
+        </label>
+        <label class="row sb" style="padding:14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff">
+          <div class="row" style="gap:12px"><input type="radio" name="e"><div><b>Bad Bunny · Most Wanted Tour</b><div class="sm muted">SUN 15 JUN · Estadio Nacional · San José</div></div></div>
+          <span class="chip sm">198 listings</span>
+        </label>
+      </div>
+
+      <hr class="hr" style="margin:22px 0">
+      <div class="eyebrow" style="margin-bottom:10px">detalles del ticket</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label class="col gap-s"><span class="sm muted">Zona</span><select class="input"><option>Norte</option><option>Sur</option><option>Cancha A</option><option>Palco</option></select></label>
+        <label class="col gap-s"><span class="sm muted">Cantidad</span><select class="input"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label class="col gap-s"><span class="sm muted">Fila</span><input class="input" value="15"></label>
+        <label class="col gap-s"><span class="sm muted">Asientos (opcional)</span><input class="input" placeholder="ej: 12, 13"></label>
+      </div>
+      <label class="row mt" style="gap:8px;font-size:13px"><input type="checkbox" checked>Asientos juntos</label>
+
+      <hr class="hr" style="margin:22px 0">
+      <div class="eyebrow" style="margin-bottom:10px">precio · MXN</div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px">
+        <div>
+          <div class="field-row" style="padding:12px"><span class="muted">$</span><input type="number" value="1480" id="pin" style="font-size:20px;font-family:var(--serif)"><span class="sm muted">por ticket</span></div>
+          <div class="sm muted mt-s">Recibirás <b id="recv" style="color:var(--ink)">$1,406</b> por ticket (-5% fee transy)</div>
+          <div class="row gap-s mt"><button class="btn sm" onclick="document.getElementById('pin').value=1250;upd()">$1,250</button><button class="btn sm" onclick="document.getElementById('pin').value=1480;upd()">$1,480 ⓘ</button><button class="btn sm" onclick="document.getElementById('pin').value=1800;upd()">$1,800</button></div>
+        </div>
+        <div style="background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:14px">
+          <div class="eyebrow">precio del mercado</div>
+          <div class="h-display" style="font-size:28px;margin-top:4px">$1,250 – $1,800</div>
+          <div class="sm muted">88 listings similares</div>
+          <div class="mt-s" style="height:36px;display:flex;align-items:flex-end;gap:2px">
+            <div style="flex:1;background:var(--line);height:30%"></div><div style="flex:1;background:var(--line);height:50%"></div><div style="flex:1;background:var(--ink);height:80%"></div><div style="flex:1;background:var(--accent);border:1px solid var(--ink);height:90%"></div><div style="flex:1;background:var(--ink);height:65%"></div><div style="flex:1;background:var(--line);height:40%"></div><div style="flex:1;background:var(--line);height:25%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row sb mt-l">
+      <a href="mi-transy.html#ventas" class="btn">← cancelar</a>
+      <button class="btn solid lg" type="button" data-sell-submit>Continuar →</button>
+    </div>
+  </div>
+
+  <aside>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:80px">
+      <div class="eyebrow">resumen</div>
+      <div class="h-display mt-s" style="font-size:22px">2 × Bad Bunny</div>
+      <div class="sm muted">Norte · Fila 15</div>
+      <hr class="hr">
+      <div class="col gap-s sm">
+        <div class="row sb"><span class="muted">Precio listado</span><b>$1,480 × 2</b></div>
+        <div class="row sb"><span class="muted">Subtotal</span><b>$2,960</b></div>
+        <div class="row sb"><span class="muted">Fee transy (5%)</span><b>−$148</b></div>
+        <hr class="hr" style="margin:4px 0">
+        <div class="row sb"><b>Recibes</b><b class="h-display" style="font-size:24px">$2,812</b></div>
+        <div class="sm muted">depositado 24h después del evento</div>
+      </div>
+      <hr class="hr">
+      <div class="col gap-s sm muted"><span>🔒 verificación de tickets antes de cobrar</span><span>↻ puedes editar precio cuando quieras</span></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer"><div class="copy"><span>© 2026 TransY</span></div></footer>
+<script>
+function upd(){const v=+document.getElementById('pin').value||0;document.getElementById('recv').textContent='$'+Math.round(v*0.95).toLocaleString();}
+document.getElementById('pin').addEventListener('input',upd);
+</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

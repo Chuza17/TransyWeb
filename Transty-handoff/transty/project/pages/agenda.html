@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda · TransY Costa Rica</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="agenda.html" class="link on">Agenda</a>
+  <a href="conciertos.html" class="link">Conciertos</a>
+  <a href="deportes.html" class="link">Deportes</a>
+  <a href="after-hours.html" class="link">After Hours</a>
+  <a href="comedia.html" class="link">Comedia</a>
+  <a href="teatro.html" class="link">Teatro</a>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    buscar fecha, artista o venue...
+  </div>
+  <div class="right">
+    <a href="mi-transy.html" class="btn ghost sm" data-auth-show hidden>Mi TransY</a>
+    <a href="vender.html" class="btn accent sm" data-auth-show hidden>Vender</a>
+    <a href="login.html" class="btn solid sm" data-guest-show>Entrar</a>
+    <button class="btn ghost sm" type="button" data-auth-show data-logout hidden>Salir</button>
+  </div>
+</div></nav>
+
+<main>
+  <section class="wrap agenda-hero">
+    <div>
+      <div class="sm muted">Inicio / <b style="color:var(--ink)">Agenda</b></div>
+      <div class="eyebrow mt-l">calendario · 2026</div>
+      <h1 class="h-display" style="font-size:clamp(42px,6vw,76px);margin:8px 0 0;line-height:1.04">Agenda de eventos.</h1>
+      <div class="sm muted mt" style="max-width:560px">Elige una fecha, filtra por categoria y revisa los eventos disponibles para ese dia.</div>
+    </div>
+    <div class="agenda-note">
+      <div class="eyebrow">hoy en cartelera</div>
+      <div class="h-display" style="font-size:34px;margin-top:4px"><span id="activeDatesCount">12</span> fechas activas</div>
+      <div class="sm muted mt-s">San José · Alajuela · Heredia</div>
+      <button class="btn accent block mt" type="button" id="openEventForm">Agrega tu evento →</button>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:24px">
+    <div class="agenda-workbench">
+      <div class="agenda-picker-card">
+        <div class="row sb">
+          <div>
+            <div class="eyebrow">fecha</div>
+            <div class="h-display" id="selectedDateLabel" style="font-size:34px;margin-top:2px">30 de abril de 2026</div>
+          </div>
+          <div class="agenda-date-menu">
+            <button class="btn solid" type="button" id="dateToggle">Cambiar fecha ↓</button>
+            <div class="agenda-date-popover" id="datePopover" hidden>
+              <div class="row sb">
+                <button class="btn sm ghost" type="button" id="prevMonth">←</button>
+                <div class="center">
+                  <div class="eyebrow" id="pickerYear">2026</div>
+                  <div class="h-display" id="pickerMonth" style="font-size:28px;line-height:1">Abril</div>
+                </div>
+                <button class="btn sm ghost" type="button" id="nextMonth">→</button>
+              </div>
+              <div class="agenda-weekdays" aria-hidden="true">
+                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div class="agenda-days" id="dateGrid"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sm muted mt-s" id="selectedDateMeta">Selecciona una fecha para ver la cartelera.</div>
+      </div>
+
+      <aside class="agenda-filter-card">
+        <div class="row sb">
+          <div>
+            <div class="eyebrow">filtros</div>
+            <div class="sm muted mt-s">La lista se actualiza al instante.</div>
+          </div>
+          <button class="btn sm ghost" type="button" id="clearFilters">Limpiar</button>
+        </div>
+        <div class="row gap-s mt" style="flex-wrap:wrap">
+          <button class="chip sm dark agenda-filter" type="button" data-agenda-filter="Todos">Todos</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="Concierto">Conciertos</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="Deportes">Deportes</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="After Hours">After Hours</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="Comedia">Comedia</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="Teatro">Teatro</button>
+          <button class="chip sm agenda-filter" type="button" data-agenda-filter="Festival">Festival</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+          <label class="col gap-s"><span class="sm muted">Zona</span><select class="input" id="cityFilter"><option>Todos</option><option>San José</option><option>Alajuela</option><option>Heredia</option><option>Cartago</option><option>Guanacaste</option></select></label>
+          <label class="col gap-s"><span class="sm muted">Precio</span><select class="input" id="priceFilter"><option>Todos</option><option>Gratis</option><option>Hasta ₡10,000</option><option>₡10,000+</option></select></label>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap agenda-results" id="eventos">
+    <div class="row sb agenda-results-head">
+      <div>
+        <div class="eyebrow">eventos del dia</div>
+        <h2 class="h-display" id="resultsTitle" style="font-size:clamp(32px,4vw,48px);margin:6px 0 0;line-height:1.05">30 de abril de 2026</h2>
+        <div class="sm muted mt-s" id="resultsMeta">1 evento disponible</div>
+      </div>
+      <button class="btn lg" type="button" id="openEventFormSecondary">Agrega tu evento</button>
+    </div>
+    <div id="dayEvents" class="agenda-event-list"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="eventModal" hidden>
+  <div class="modal-card agenda-submit-modal" role="dialog" aria-modal="true" aria-labelledby="eventFormTitle">
+    <div class="row sb">
+      <div>
+        <div class="eyebrow">publicar evento</div>
+        <h2 class="h-display" id="eventFormTitle" style="font-size:38px;margin:4px 0 0;line-height:1.05">Agrega tu evento.</h2>
+      </div>
+      <button class="btn sm ghost" type="button" id="closeEventForm">Cerrar</button>
+    </div>
+    <div class="sm muted mt-s">El evento queda pendiente. Un admin debe validarlo antes de que salga publico en la agenda.</div>
+
+    <form id="eventForm" class="mt-l">
+      <div class="agenda-form-grid">
+        <label class="col gap-s"><span class="sm muted">Nombre del evento</span><input class="input" name="title" placeholder="Ej: Noche de salsa en vivo" required></label>
+        <label class="col gap-s"><span class="sm muted">Categoria</span><select class="input" name="category" required><option>Concierto</option><option>Deportes</option><option>After Hours</option><option>Comedia</option><option>Teatro</option><option>Festival</option></select></label>
+        <label class="col gap-s"><span class="sm muted">Fecha</span><input class="input" type="date" name="date" min="2026-01-01" max="2026-12-31" required></label>
+        <label class="col gap-s"><span class="sm muted">Hora</span><input class="input" type="time" name="time" required></label>
+        <label class="col gap-s"><span class="sm muted">Venue</span><input class="input" name="venue" placeholder="Nombre del lugar" required></label>
+        <label class="col gap-s"><span class="sm muted">Zona</span><select class="input" name="city" required><option>San José</option><option>Alajuela</option><option>Heredia</option><option>Cartago</option><option>Guanacaste</option></select></label>
+        <label class="col gap-s"><span class="sm muted">Precio desde</span><input class="input" name="price" id="eventPrice" inputmode="numeric" placeholder="1250" required></label>
+        <label class="col gap-s"><span class="sm muted">Capacidad / boletos</span><input class="input" name="capacity" inputmode="numeric" placeholder="350"></label>
+        <label class="col gap-s"><span class="sm muted">Organizador</span><input class="input" name="organizer" placeholder="Nombre de contacto" required></label>
+        <label class="col gap-s"><span class="sm muted">Correo de contacto</span><input class="input" type="email" name="email" placeholder="eventos@ejemplo.com" required></label>
+      </div>
+      <label class="row mt sm" style="gap:8px"><input type="checkbox" name="isFree" id="isFreeEvent">Este evento es gratuito</label>
+      <div class="agenda-upload mt">
+        <div>
+          <div class="eyebrow">flyer / foto</div>
+          <div class="sm muted mt-s">Sube el flyer o una imagen con la informacion del evento. El admin la revisa antes de publicar.</div>
+          <label class="btn sm mt" for="eventFlyer">Subir imagen</label>
+          <input id="eventFlyer" name="flyer" type="file" accept="image/*" hidden>
+        </div>
+        <div class="agenda-upload-preview" id="flyerPreview">
+          <span class="mono sm muted">sin imagen</span>
+        </div>
+      </div>
+      <label class="col gap-s mt"><span class="sm muted">Descripcion corta</span><textarea class="input" name="description" rows="4" placeholder="Que tipo de evento es, quien toca, requisitos de entrada..." required></textarea></label>
+      <label class="row mt sm" style="gap:8px"><input type="checkbox" required>Confirmo que tengo autorizacion para publicar este evento.</label>
+      <div class="row sb mt-l">
+        <button class="btn" type="button" id="cancelEventForm">Cancelar</button>
+        <button class="btn solid lg" type="submit">Enviar a validacion →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="cols">
+    <div><a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a><div class="sm muted mt-s" style="max-width:320px">Reventa de tickets humana. Costa Rica.</div></div>
+    <div class="col gap-s"><div class="eyebrow">Explora</div><a class="sm" href="agenda.html">Agenda</a><a class="sm" href="conciertos.html">Conciertos</a><a class="sm" href="deportes.html">Deportes</a></div>
+    <div class="col gap-s"><div class="eyebrow">Ayuda</div><a class="sm">Garantia</a><a class="sm">Contacto</a></div>
+    <div class="col gap-s"><div class="eyebrow">Empresa</div><a class="sm">Terminos</a><a class="sm">Privacidad</a></div>
+  </div>
+  <div class="copy"><span>© 2026 TransY</span><span>Agenda viva de eventos</span></div>
+</footer>
+
+<script>
+(function(){
+  const pendingKey = 'transy_pending_events';
+  const approvedKey = 'transy_approved_events';
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const weekdays = ['L','M','M','J','V','S','D'];
+  const baseEvents = [
+    {id:'base-1', date:'2026-04-30', time:'22:00', title:'Antik Warehouse Night', venue:'Barrio La California', city:'San José', category:'After Hours', price:'desde ₡12,000', href:'after-hours.html'},
+    {id:'base-2', date:'2026-06-14', time:'20:30', title:'Bad Bunny · Most Wanted Tour', venue:'Estadio Nacional', city:'San José', category:'Concierto', price:'desde ₡68,000', href:'evento.html'},
+    {id:'base-3', date:'2026-06-20', time:'22:00', title:'Open Mic · Stand-up', venue:'Barrio Escalante', city:'San José', category:'Comedia', price:'free', href:'comedia.html'},
+    {id:'base-4', date:'2026-06-21', time:'21:30', title:'Malpaís', venue:'Parque Viva', city:'Alajuela', category:'Concierto', price:'desde ₡24,000', href:'evento.html'},
+    {id:'base-5', date:'2026-07-03', time:'20:00', title:'Temporada Sinfonica Nacional', venue:'Teatro Nacional', city:'San José', category:'Teatro', price:'desde ₡19,000', href:'teatro.html'},
+    {id:'base-6', date:'2026-07-05', time:'20:00', title:'Tame Impala', venue:'Estadio Nacional', city:'San José', category:'Concierto', price:'desde ₡52,000', href:'evento.html'},
+    {id:'base-7', date:'2026-07-10', time:'21:00', title:'Debi Nova', venue:'Teatro Popular Melico Salazar', city:'San José', category:'Concierto', price:'desde ₡18,000', href:'evento.html'},
+    {id:'base-8', date:'2026-07-12', time:'18:00', title:'La Sele vs Panama', venue:'Estadio Nacional', city:'San José', category:'Deportes', price:'desde ₡18,000', href:'deportes.html'},
+    {id:'base-9', date:'2026-07-18', time:'20:30', title:'Karol G · Manana Sera Bonito', venue:'Estadio Nacional', city:'San José', category:'Concierto', price:'desde ₡58,000', href:'evento.html'},
+    {id:'base-10', date:'2026-07-25', time:'22:00', title:'Trueno', venue:'Pepper Club', city:'San José', category:'Concierto', price:'desde ₡22,000', href:'evento.html'},
+    {id:'base-11', date:'2026-08-04', time:'20:00', title:'Final Liga Superior', venue:'BN Arena', city:'San José', category:'Deportes', price:'desde ₡9,500', href:'deportes.html'},
+    {id:'base-12', date:'2026-08-08', time:'20:00', title:'Danza Abierta', venue:'CENAC', city:'San José', category:'Teatro', price:'desde ₡8,500', href:'teatro.html'},
+    {id:'base-13', date:'2026-08-15', time:'21:30', title:'Jazz Cafe Sessions', venue:'Jazz Cafe Escazu', city:'San José', category:'After Hours', price:'desde ₡9,000', href:'after-hours.html'},
+    {id:'base-14', date:'2026-08-22', time:'20:30', title:'Improv CR Night', venue:'Amon Solar', city:'San José', category:'Comedia', price:'desde ₡8,000', href:'comedia.html'},
+    {id:'base-15', date:'2026-10-19', time:'13:00', title:'Picnic Festival', venue:'Centro de Eventos Pedregal', city:'Heredia', category:'Festival', price:'desde ₡45,000', href:'evento.html'}
+  ];
+
+  const params = new URLSearchParams(location.search);
+  let selectedDate = params.get('fecha') || '2026-04-30';
+  let activeFilter = params.get('categoria') || 'Todos';
+  let pickerDate = parseDate(selectedDate);
+
+  const dateToggle = document.getElementById('dateToggle');
+  const popover = document.getElementById('datePopover');
+  const dateGrid = document.getElementById('dateGrid');
+  const pickerMonth = document.getElementById('pickerMonth');
+  const pickerYear = document.getElementById('pickerYear');
+  const selectedDateLabel = document.getElementById('selectedDateLabel');
+  const selectedDateMeta = document.getElementById('selectedDateMeta');
+  const resultsTitle = document.getElementById('resultsTitle');
+  const resultsMeta = document.getElementById('resultsMeta');
+  const dayEvents = document.getElementById('dayEvents');
+  const cityFilter = document.getElementById('cityFilter');
+  const priceFilter = document.getElementById('priceFilter');
+  const eventModal = document.getElementById('eventModal');
+  const eventForm = document.getElementById('eventForm');
+  const priceInput = document.getElementById('eventPrice');
+  const isFreeEvent = document.getElementById('isFreeEvent');
+  const flyerInput = document.getElementById('eventFlyer');
+  const flyerPreview = document.getElementById('flyerPreview');
+  let flyerPayload = null;
+
+  function readList(key){
+    try{
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(value) ? value : [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function writeList(key, list){
+    localStorage.setItem(key, JSON.stringify(list));
+  }
+
+  function publicEvents(){
+    return baseEvents.concat(readList(approvedKey).filter(event => event.status === 'approved'));
+  }
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function dateKey(year, month, day){ return `${year}-${pad(month + 1)}-${pad(day)}`; }
+  function parseDate(key){
+    const parts = key.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  function firstWeekday(year, month){
+    const jsDay = new Date(year, month, 1).getDay();
+    return (jsDay + 6) % 7;
+  }
+  function prettyDate(key){
+    const [year, month, day] = key.split('-').map(Number);
+    return `${day} de ${monthNames[month - 1].toLowerCase()} de ${year}`;
+  }
+  function priceValue(price){
+    if(String(price).toLowerCase().includes('free')) return 0;
+    const digits = String(price).replace(/[^\d]/g, '');
+    return digits ? Number(digits) : 0;
+  }
+
+  function renderPicker(){
+    const year = pickerDate.getFullYear();
+    const month = pickerDate.getMonth();
+    const days = new Date(year, month + 1, 0).getDate();
+    const blanks = firstWeekday(year, month);
+    const events = publicEvents();
+    const eventDates = new Set(events.map(event => event.date));
+    pickerYear.textContent = year;
+    pickerMonth.textContent = monthNames[month];
+
+    const cells = [];
+    for(let i = 0; i < blanks; i++) cells.push('<span class="agenda-day-empty"></span>');
+    for(let day = 1; day <= days; day++){
+      const key = dateKey(year, month, day);
+      const hasEvents = eventDates.has(key);
+      const selected = key === selectedDate;
+      cells.push(`<button type="button" class="agenda-day${hasEvents ? ' has-events' : ''}${selected ? ' is-selected' : ''}" data-date="${key}" aria-label="${prettyDate(key)}">
+        <span>${day}</span>${hasEvents ? '<i></i>' : ''}
+      </button>`);
+    }
+    dateGrid.innerHTML = cells.join('');
+  }
+
+  function currentEvents(){
+    return publicEvents()
+      .filter(event => event.date === selectedDate)
+      .filter(event => activeFilter === 'Todos' || event.category === activeFilter)
+      .filter(event => cityFilter.value === 'Todos' || event.city === cityFilter.value)
+      .filter(event => {
+        if(priceFilter.value === 'Todos') return true;
+        const value = priceValue(event.price);
+        if(priceFilter.value === 'Gratis') return value === 0;
+        if(priceFilter.value === 'Hasta ₡10,000') return value > 0 && value <= 10000;
+        return value > 10000;
+      })
+      .sort((a,b) => a.time.localeCompare(b.time));
+  }
+
+  function renderFilters(){
+    document.querySelectorAll('[data-agenda-filter]').forEach(button => {
+      const isActive = button.dataset.agendaFilter === activeFilter;
+      button.classList.toggle('dark', isActive);
+    });
+  }
+
+  function renderEvents(shouldScroll){
+    const events = currentEvents();
+    const allEvents = publicEvents();
+    const activeDates = new Set(allEvents.map(event => event.date));
+    document.getElementById('activeDatesCount').textContent = activeDates.size;
+
+    selectedDateLabel.textContent = prettyDate(selectedDate);
+    resultsTitle.textContent = prettyDate(selectedDate);
+    selectedDateMeta.textContent = events.length ? `${events.length} evento${events.length > 1 ? 's' : ''} visible${events.length > 1 ? 's' : ''} con tus filtros.` : 'No hay eventos publicos para esta combinacion.';
+    resultsMeta.textContent = events.length ? `${events.length} evento${events.length > 1 ? 's' : ''} disponible${events.length > 1 ? 's' : ''}` : 'Sin eventos publicados todavia';
+
+    if(events.length){
+      dayEvents.innerHTML = events.map(event => `<a href="${event.href || 'evento.html'}" class="agenda-result-card">
+        ${event.flyerData ? `<div class="agenda-result-thumb"><img src="${event.flyerData}" alt="Flyer de ${event.title}"><span>${event.time}</span></div>` : `<div class="agenda-event-time">${event.time}</div>`}
+        <div>
+          <div class="row gap-s" style="flex-wrap:wrap"><span class="chip sm accent">${event.category}</span><span class="chip sm">${event.city}</span></div>
+          <div class="h-display" style="font-size:30px;margin-top:10px">${event.title}</div>
+          <div class="sm muted mt-s">${event.venue}${event.description ? ' · ' + event.description : ''}</div>
+        </div>
+        <b>${event.price}</b>
+      </a>`).join('');
+    } else {
+      dayEvents.innerHTML = `<div class="agenda-empty">
+        <div class="h-display" style="font-size:30px">Sin eventos por ahora.</div>
+        <div class="sm muted mt-s">Puedes cambiar fecha, limpiar filtros o proponer un evento para revision.</div>
+        <button class="btn accent sm mt" type="button" id="emptyAddEvent">Agrega tu evento</button>
+      </div>`;
+      document.getElementById('emptyAddEvent').addEventListener('click', openModal);
+    }
+
+    renderPicker();
+    renderFilters();
+    const url = `agenda.html?fecha=${selectedDate}${activeFilter !== 'Todos' ? `&categoria=${encodeURIComponent(activeFilter)}` : ''}#eventos`;
+    history.replaceState(null, '', url);
+    if(shouldScroll) document.getElementById('eventos').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function selectDate(key, shouldScroll){
+    selectedDate = key;
+    pickerDate = parseDate(key);
+    popover.hidden = true;
+    renderEvents(shouldScroll);
+  }
+
+  function openModal(){
+    eventModal.hidden = false;
+    eventForm.elements.date.value = selectedDate;
+    setTimeout(() => eventForm.elements.title.focus(), 0);
+  }
+
+  function closeModal(){
+    eventModal.hidden = true;
+  }
+
+  function resetFlyer(){
+    flyerPayload = null;
+    flyerInput.value = '';
+    flyerPreview.innerHTML = '<span class="mono sm muted">sin imagen</span>';
+  }
+
+  function syncFreePrice(){
+    const isFree = isFreeEvent.checked;
+    priceInput.disabled = isFree;
+    priceInput.required = !isFree;
+    priceInput.placeholder = isFree ? 'gratis' : '1250';
+    if(isFree) priceInput.value = '';
+  }
+
+  function setFlyerPreview(file){
+    if(!file){
+      resetFlyer();
+      return;
+    }
+    if(!file.type.startsWith('image/')){
+      resetFlyer();
+      if(window.TransY) window.TransY.toast('Sube una imagen valida.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      flyerPayload = {name:file.name, type:file.type, data:String(reader.result)};
+      flyerPreview.innerHTML = `<img src="${flyerPayload.data}" alt="Preview del flyer"><span>${file.name}</span>`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  dateToggle.addEventListener('click', () => {
+    popover.hidden = !popover.hidden;
+    renderPicker();
+  });
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    pickerDate = new Date(pickerDate.getFullYear(), pickerDate.getMonth() - 1, 1);
+    renderPicker();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    pickerDate = new Date(pickerDate.getFullYear(), pickerDate.getMonth() + 1, 1);
+    renderPicker();
+  });
+  dateGrid.addEventListener('click', event => {
+    const day = event.target.closest('[data-date]');
+    if(day) selectDate(day.dataset.date, true);
+  });
+  document.addEventListener('click', event => {
+    if(!event.target.closest('.agenda-date-menu')) popover.hidden = true;
+  });
+  document.querySelectorAll('[data-agenda-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.agendaFilter;
+      renderEvents(false);
+    });
+  });
+  cityFilter.addEventListener('change', () => renderEvents(false));
+  priceFilter.addEventListener('change', () => renderEvents(false));
+  document.getElementById('clearFilters').addEventListener('click', () => {
+    activeFilter = 'Todos';
+    cityFilter.value = 'Todos';
+    priceFilter.value = 'Todos';
+    renderEvents(false);
+  });
+
+  document.getElementById('openEventForm').addEventListener('click', openModal);
+  document.getElementById('openEventFormSecondary').addEventListener('click', openModal);
+  document.getElementById('closeEventForm').addEventListener('click', closeModal);
+  document.getElementById('cancelEventForm').addEventListener('click', closeModal);
+  isFreeEvent.addEventListener('change', syncFreePrice);
+  flyerInput.addEventListener('change', () => setFlyerPreview(flyerInput.files && flyerInput.files[0]));
+  eventModal.addEventListener('click', event => {
+    if(event.target === eventModal) closeModal();
+  });
+  eventForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(eventForm);
+    const rawPrice = String(data.get('price') || '').trim();
+    const isFree = data.get('isFree') === 'on';
+    const pending = readList(pendingKey);
+    pending.push({
+      id: `evt-${Date.now()}`,
+      title: String(data.get('title')).trim(),
+      category: String(data.get('category')),
+      date: String(data.get('date')),
+      time: String(data.get('time')),
+      venue: String(data.get('venue')).trim(),
+      city: String(data.get('city')),
+      price: isFree || rawPrice === '0' ? 'free' : `desde ₡${Number(rawPrice.replace(/[^\d]/g, '') || 0).toLocaleString()}`,
+      capacity: String(data.get('capacity') || '').trim(),
+      organizer: String(data.get('organizer')).trim(),
+      email: String(data.get('email')).trim(),
+      description: String(data.get('description')).trim(),
+      isFree,
+      flyerName: flyerPayload ? flyerPayload.name : '',
+      flyerData: flyerPayload ? flyerPayload.data : '',
+      href: 'evento.html',
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    });
+    writeList(pendingKey, pending);
+    eventForm.reset();
+    syncFreePrice();
+    resetFlyer();
+    closeModal();
+    if(window.TransY) window.TransY.toast('Evento enviado. Queda pendiente de validacion admin.');
+  });
+
+  renderEvents(false);
+  syncFreePrice();
+})();
+</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

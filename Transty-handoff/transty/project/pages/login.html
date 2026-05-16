@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · TransY</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="agenda.html" class="link">Agenda</a>
+  <a href="conciertos.html" class="link">Conciertos</a>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    buscar evento...
+  </div>
+  <div class="right">
+    <a href="agenda.html" class="btn ghost sm">Agenda</a>
+    <a href="login.html" class="btn solid sm">Entrar</a>
+  </div>
+</div></nav>
+
+<main class="wrap auth-shell">
+  <section>
+    <div class="eyebrow">cuenta transy</div>
+    <h1 class="h-display" style="font-size:clamp(48px,7vw,86px);margin:10px 0 14px;line-height:1.04">Entra para ver tus tickets.</h1>
+    <div class="sm muted" style="max-width:520px">Sin cuenta puedes explorar eventos y precios. Cuando entras, desbloqueas tus tickets, ventas y checkout.</div>
+    <div class="auth-panel mt-l">
+      <div>
+        <div class="eyebrow">modo invitado</div>
+        <div class="h-display" style="font-size:30px;color:#fff;margin-top:4px">Eventos, precios y asientos siguen abiertos.</div>
+      </div>
+      <div class="row gap-s" style="flex-wrap:wrap">
+        <span class="chip sm accent">ver eventos</span>
+        <span class="chip sm" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)">comparar precios</span>
+        <span class="chip sm" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)">login para vender</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-card">
+    <form data-login-form>
+      <div class="eyebrow">entrar</div>
+      <div class="h-display" style="font-size:34px;margin-top:4px">Hola de nuevo.</div>
+      <div class="col gap-s mt-l">
+        <label class="col gap-s"><span class="sm muted">Email</span><input class="input" type="email" value="ana@transy.mx" required></label>
+        <label class="col gap-s"><span class="sm muted">Password</span><input class="input" type="password" value="transy123" required></label>
+      </div>
+      <div class="row gap-s mt" style="flex-wrap:wrap">
+        <label class="chip sm dark" style="cursor:pointer"><input type="radio" name="role" value="user" checked> Usuario</label>
+        <label class="chip sm" style="cursor:pointer"><input type="radio" name="role" value="admin"> Admin</label>
+      </div>
+      <button type="submit" class="btn solid block lg mt-l">Entrar →</button>
+      <button type="button" class="btn block mt-s" data-demo-login="user">Demo usuario</button>
+      <div class="sm muted center mt">Este login es local para probar el flujo del prototipo.</div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="copy"><span>© 2026 TransY</span><span>Login de prototipo</span></div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body></html>

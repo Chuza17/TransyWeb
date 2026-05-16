@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inicio - TransY Costa Rica</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head><body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="index.html" class="logo"><img src="assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="pages/agenda.html" class="link">Agenda</a>
+  <a href="pages/conciertos.html" class="link">Conciertos</a>
+  <a href="pages/deportes.html" class="link">Deportes</a>
+  <a href="pages/after-hours.html" class="link">After Hours</a>
+  <a href="pages/comedia.html" class="link">Comedia</a>
+  <a href="pages/teatro.html" class="link">Teatro</a>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    buscar eventos, artistas o venues...
+  </div>
+  <div class="right">
+    <span class="sm muted">CR</span>
+    <a href="pages/mi-transy.html" class="btn ghost sm" data-auth-show hidden>Mi TransY</a>
+    <a href="pages/vender.html" class="btn accent sm" data-auth-show hidden>Vender</a>
+    <a href="pages/login.html" class="btn solid sm" data-guest-show>Entrar</a>
+    <button class="btn ghost sm" type="button" data-auth-show data-logout hidden>Salir</button>
+  </div>
+</div></nav>
+
+<main class="home-discovery" data-home>
+  <section class="wrap" id="descubrir">
+    <div class="row sb" style="align-items:flex-end;gap:18px;flex-wrap:wrap">
+      <div>
+        <div class="eyebrow">TransY Costa Rica</div>
+        <h1 class="h-display" style="font-size:clamp(46px,7vw,88px);margin:6px 0 0;line-height:1">Eventos top, sin perderte en mil paginas.</h1>
+      </div>
+      <div class="sm muted" style="max-width:360px">Lo mas buscado, recomendado y movido entre fans reales en San Jose, Alajuela, Heredia y mas.</div>
+    </div>
+
+    <div class="home-search-panel mt-l">
+      <label class="home-search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" placeholder="Buscar conciertos, partidos, teatro, comedia..." data-home-search>
+      </label>
+      <button class="btn solid lg" type="button" data-home-submit>Buscar</button>
+    </div>
+
+    <div class="home-filterbar" aria-label="Filtros de inicio">
+      <select class="home-select" data-home-city aria-label="Zona">
+        <option value="all">Todo Costa Rica</option>
+        <option value="San Jose">San Jose</option>
+        <option value="Alajuela">Alajuela</option>
+        <option value="Heredia">Heredia</option>
+      </select>
+      <select class="home-select" data-home-when aria-label="Fecha">
+        <option value="all">Todas las fechas</option>
+        <option value="weekend">Este fin de semana</option>
+        <option value="month">Este mes</option>
+        <option value="free">Gratis</option>
+      </select>
+      <span class="home-filter-divider" aria-hidden="true"></span>
+      <button class="home-filter-pill is-active" type="button" data-home-filter="Todos">Todos</button>
+      <button class="home-filter-pill" type="button" data-home-filter="Conciertos">Conciertos</button>
+      <button class="home-filter-pill" type="button" data-home-filter="Deportes">Deportes</button>
+      <button class="home-filter-pill" type="button" data-home-filter="Teatro">Teatro</button>
+      <button class="home-filter-pill" type="button" data-home-filter="Comedia">Comedia</button>
+      <button class="home-filter-pill" type="button" data-home-filter="After Hours">After Hours</button>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="home-banners" data-banner>
+      <article class="home-banner is-active" data-banner-slide>
+        <div class="home-banner-copy">
+          <div class="eyebrow">Vende en TransY</div>
+          <div class="h-display">Tienes entradas para un evento y quieres venderlas?</div>
+          <p class="muted" style="max-width:420px;margin:0 0 22px">Publicalo en la red mas segura de reventa. Verificamos el ticket, protegemos el pago y conectamos con fans reales.</p>
+          <div class="row"><a href="pages/vender.html" class="btn accent lg">Vender mis entradas &rarr;</a><span class="chip" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.24)">Reventa segura</span></div>
+        </div>
+        <div class="home-banner-visual home-visual-stage">
+          <div class="home-art-mark"><img src="assets/images/transty-header-logo.jpeg" alt=""></div>
+          <div class="home-art-label">Parque Viva - Alajuela</div>
+        </div>
+      </article>
+
+      <article class="home-banner" data-banner-slide>
+        <div class="home-banner-copy">
+          <div class="eyebrow">Vende en TransY</div>
+          <div class="h-display">Tienes entradas para un evento y quieres venderlas?</div>
+          <p class="muted" style="max-width:420px;margin:0 0 22px">Publicalo en la red mas segura de reventa. Verificamos el ticket, protegemos el pago y conectamos con fans reales.</p>
+          <div class="row"><a href="pages/vender.html" class="btn accent lg">Vender mis entradas &rarr;</a><span class="chip" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.24)">Reventa segura</span></div>
+        </div>
+        <div class="home-banner-visual home-visual-sport">
+          <div class="home-art-mark"><img src="assets/images/transty-header-logo.jpeg" alt=""></div>
+          <div class="home-art-label">Estadio Nacional - San Jose</div>
+        </div>
+      </article>
+
+      <article class="home-banner" data-banner-slide>
+        <div class="home-banner-copy">
+          <div class="eyebrow">Vende en TransY</div>
+          <div class="h-display">Tienes entradas para un evento y quieres venderlas?</div>
+          <p class="muted" style="max-width:420px;margin:0 0 22px">Publicalo en la red mas segura de reventa. Verificamos el ticket, protegemos el pago y conectamos con fans reales.</p>
+          <div class="row"><a href="pages/vender.html" class="btn accent lg">Vender mis entradas &rarr;</a><span class="chip" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.24)">Reventa segura</span></div>
+        </div>
+        <div class="home-banner-visual">
+          <div class="home-art-mark"><img src="assets/images/transty-header-logo.jpeg" alt=""></div>
+          <div class="home-art-label">Barrio Escalante - San Jose</div>
+        </div>
+      </article>
+
+      <article class="home-banner" data-banner-slide>
+        <div class="home-banner-copy">
+          <div class="eyebrow">Vende en TransY</div>
+          <div class="h-display">Tienes entradas para un evento y quieres venderlas?</div>
+          <p class="muted" style="max-width:420px;margin:0 0 22px">Publicalo en la red mas segura de reventa. Verificamos el ticket, protegemos el pago y conectamos con fans reales.</p>
+          <div class="row"><a href="pages/vender.html" class="btn accent lg">Vender mis entradas &rarr;</a><span class="chip" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.24)">Reventa segura</span></div>
+        </div>
+        <div class="home-banner-visual home-visual-night">
+          <div class="home-art-mark"><img src="assets/images/transty-header-logo.jpeg" alt=""></div>
+          <div class="home-art-label">La California - San Jose</div>
+        </div>
+      </article>
+
+      <div class="home-banner-nav" aria-label="Cambiar banner">
+        <button type="button" data-banner-prev aria-label="Banner anterior">&lsaquo;</button>
+        <button type="button" data-banner-next aria-label="Banner siguiente">&rsaquo;</button>
+      </div>
+      <div class="home-banner-dots">
+        <button type="button" class="home-dot is-active" data-banner-dot="0" aria-label="Banner 1"></button>
+        <button type="button" class="home-dot" data-banner-dot="1" aria-label="Banner 2"></button>
+        <button type="button" class="home-dot" data-banner-dot="2" aria-label="Banner 3"></button>
+        <button type="button" class="home-dot" data-banner-dot="3" aria-label="Banner 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-carousel-section">
+    <div class="home-carousel-head">
+      <div>
+        <div class="eyebrow">Top picks</div>
+        <div class="home-carousel-title">Recomendaciones para ti</div>
+      </div>
+      <div class="sm muted"><span data-home-count>16 eventos</span></div>
+    </div>
+
+    <div class="home-carousel" data-home-carousel style="--marquee-duration:46s">
+      <div class="home-carousel-track" data-home-track>
+        <a href="pages/evento.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Conciertos" data-city="Alajuela" data-when="month weekend" data-keywords="malpais parque viva musica nacional concierto">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Malpais</div><div class="home-card-meta">sab., 21 jun. - 8:00 PM</div><div class="home-card-note">Hay 2 eventos cerca de tu ubicacion</div></div>
+        </a>
+        <a href="pages/deportes.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Deportes" data-city="San Jose" data-when="month weekend" data-keywords="sele panama futbol estadio nacional">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">La Sele vs Panama</div><div class="home-card-meta">dom., 12 jul. - 6:00 PM</div><div class="home-card-note">Hay 1 evento cerca de tu ubicacion</div></div>
+        </a>
+        <a href="pages/conciertos.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Conciertos" data-city="San Jose" data-when="month" data-keywords="debi nova concierto teatro popular">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Debi Nova</div><div class="home-card-meta">vie., 10 jul. - 8:00 PM</div><div class="home-card-note">Hay 1 evento cerca de tu ubicacion</div></div>
+        </a>
+        <a href="pages/after-hours.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="After Hours" data-city="San Jose" data-when="weekend month" data-keywords="antik warehouse night la california fiesta electronica">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Antik Warehouse Night</div><div class="home-card-meta">sab., 27 jun. - 11:00 PM</div><div class="home-card-note">Hay 3 eventos cerca de tu ubicacion</div></div>
+        </a>
+        <a href="pages/teatro.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Teatro" data-city="San Jose" data-when="month" data-keywords="teatro nacional sinfonica cultura">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Temporada Sinfonica</div><div class="home-card-meta">vie., 3 jul. - 8:00 PM</div><div class="home-card-note">Hay 2 eventos cerca de tu ubicacion</div></div>
+        </a>
+        <a href="pages/comedia.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Comedia" data-city="San Jose" data-when="month free weekend" data-keywords="open mic stand up escalante gratis comedia">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Open Mic Stand-up</div><div class="home-card-meta">vie., 20 jun. - 10:00 PM</div><div class="home-card-note">Hay 1 evento gratis cerca de ti</div></div>
+        </a>
+        <a href="pages/after-hours.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="After Hours" data-city="San Jose" data-when="month free" data-keywords="mercadito escalante noche gratis">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Noches del Mercadito</div><div class="home-card-meta">jue., 25 jun. - 9:00 PM</div><div class="home-card-note">Hay 1 evento gratis cerca de ti</div></div>
+        </a>
+        <a href="pages/deportes.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Deportes" data-city="Heredia" data-when="weekend month" data-keywords="saprissa liga herediano futbol clasico">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Herediano vs Liga</div><div class="home-card-meta">dom., 28 jun. - 5:00 PM</div><div class="home-card-note">Hay 2 eventos cerca de tu ubicacion</div></div>
+        </a>
+      </div>
+      <button class="home-carousel-arrow" type="button" data-carousel-next aria-label="Ver mas recomendaciones">&rsaquo;</button>
+    </div>
+
+    <div class="home-empty mt" data-home-empty hidden>No encontramos eventos con esos filtros.</div>
+  </section>
+
+  <section class="wrap home-carousel-section">
+    <div class="home-carousel-head">
+      <div>
+        <div class="eyebrow">Mas buscado</div>
+        <div class="home-carousel-title">Ranking de busquedas en TransY</div>
+      </div>
+      <a href="pages/agenda.html" class="sm">Ver todos &rarr;</a>
+    </div>
+    <div class="home-rank-panel">
+      <a href="pages/evento.html" class="home-rank-card">
+        <span class="home-rank-num">01</span>
+        <div><strong>Malpais</strong><div class="sm muted">Parque Viva - 12.4k busquedas</div></div>
+      </a>
+      <a href="pages/deportes.html" class="home-rank-card">
+        <span class="home-rank-num">02</span>
+        <div><strong>La Sele vs Panama</strong><div class="sm muted">Estadio Nacional - 10.8k busquedas</div></div>
+      </a>
+      <a href="pages/after-hours.html" class="home-rank-card">
+        <span class="home-rank-num">03</span>
+        <div><strong>Antik Warehouse Night</strong><div class="sm muted">La California - 8.1k busquedas</div></div>
+      </a>
+      <a href="pages/teatro.html" class="home-rank-card">
+        <span class="home-rank-num">04</span>
+        <div><strong>Temporada Sinfonica</strong><div class="sm muted">Teatro Nacional - 7.6k busquedas</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap home-carousel-section">
+    <div class="home-carousel-head">
+      <div>
+        <div class="eyebrow">Ranking vivo</div>
+        <div class="home-carousel-title">Eventos de tendencia cerca de San Jose</div>
+      </div>
+      <a href="pages/agenda.html" class="sm">Ver agenda completa &rarr;</a>
+    </div>
+
+    <div class="home-carousel is-reverse" data-home-carousel style="--marquee-duration:52s">
+      <div class="home-carousel-track" data-home-track>
+        <a href="pages/evento.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1507901747481-84a4f64fda6d?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Conciertos" data-city="Alajuela" data-when="month weekend" data-keywords="malpais parque viva musica nacional top tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#1</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Malpais</div><div class="home-card-meta">sab., 21 jun. - 8:00 PM</div><div class="home-card-note">Parque Viva</div></div>
+        </a>
+        <a href="pages/deportes.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Deportes" data-city="San Jose" data-when="month weekend" data-keywords="sele panama futbol estadio nacional tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#2</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">La Sele vs Panama</div><div class="home-card-meta">dom., 12 jul. - 6:00 PM</div><div class="home-card-note">Estadio Nacional</div></div>
+        </a>
+        <a href="pages/teatro.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Teatro" data-city="San Jose" data-when="month" data-keywords="broadway tango teatro danza tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#3</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Broadway Forever Tango</div><div class="home-card-meta">sab., 23 may. - 7:00 PM</div><div class="home-card-note">Teatro Popular Melico Salazar</div></div>
+        </a>
+        <a href="pages/after-hours.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="After Hours" data-city="San Jose" data-when="weekend month" data-keywords="antik warehouse night la california fiesta electronica tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#4</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Antik Warehouse Night</div><div class="home-card-meta">sab., 27 jun. - 11:00 PM</div><div class="home-card-note">Barrio La California</div></div>
+        </a>
+        <a href="pages/comedia.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1527224538127-2104bb71c51b?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Comedia" data-city="San Jose" data-when="month weekend" data-keywords="media docena comedia show tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#5</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">La Media Docena</div><div class="home-card-meta">vie., 31 jul. - 8:30 PM</div><div class="home-card-note">Auditorio Nacional</div></div>
+        </a>
+        <a href="pages/deportes.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Deportes" data-city="San Jose" data-when="weekend month" data-keywords="saprissa liga clasico futbol tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#6</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Saprissa vs Liga</div><div class="home-card-meta">dom., 26 jul. - 5:00 PM</div><div class="home-card-note">Estadio Ricardo Saprissa</div></div>
+        </a>
+        <a href="pages/after-hours.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="After Hours" data-city="San Jose" data-when="month" data-keywords="selvatica rooftop after hours tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#7</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Selvatica Rooftop</div><div class="home-card-meta">sab., 19 oct. - 9:00 PM</div><div class="home-card-note">San Jose centro</div></div>
+        </a>
+        <a href="pages/teatro.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80')" data-home-event data-category="Teatro" data-city="San Jose" data-when="month" data-keywords="danza abierta teatro cenac tendencia">
+          <div class="home-card-photo"><span class="home-trend-badge">#8</span><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Danza Abierta</div><div class="home-card-meta">sab., 8 ago. - 8:00 PM</div><div class="home-card-note">CENAC</div></div>
+        </a>
+      </div>
+      <button class="home-carousel-arrow" type="button" data-carousel-next aria-label="Ver mas tendencias">&rsaquo;</button>
+    </div>
+  </section>
+
+  <section class="wrap home-carousel-section">
+    <div class="home-carousel-head">
+      <div>
+        <div class="eyebrow">Por categoria</div>
+        <div class="home-carousel-title">Recomendaciones para explorar</div>
+      </div>
+      <a href="pages/agenda.html" class="sm">Abrir agenda &rarr;</a>
+    </div>
+
+    <div class="home-category-grid">
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>Agenda</b><a class="sm" href="pages/agenda.html">Ver fechas</a></div>
+        <a href="pages/agenda.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Fin de semana en San Jose</div><div class="home-card-meta">vie. a dom. - varias horas</div><div class="home-card-note">Eventos filtrados por fecha</div></div>
+        </a>
+      </div>
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>Conciertos</b><a class="sm" href="pages/conciertos.html">Ver todos</a></div>
+        <a href="pages/conciertos.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Karol G</div><div class="home-card-meta">sab., 18 jul. - 8:30 PM</div><div class="home-card-note">Estadio Nacional</div></div>
+        </a>
+      </div>
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>Deportes</b><a class="sm" href="pages/deportes.html">Ver partidos</a></div>
+        <a href="pages/deportes.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Saprissa vs Liga</div><div class="home-card-meta">dom., 26 jul. - 5:00 PM</div><div class="home-card-note">Estadio Ricardo Saprissa</div></div>
+        </a>
+      </div>
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>After Hours</b><a class="sm" href="pages/after-hours.html">Ver noches</a></div>
+        <a href="pages/after-hours.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Selvatica Rooftop</div><div class="home-card-meta">sab., 19 oct. - 9:00 PM</div><div class="home-card-note">San Jose centro</div></div>
+        </a>
+      </div>
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>Comedia</b><a class="sm" href="pages/comedia.html">Ver shows</a></div>
+        <a href="pages/comedia.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">La Media Docena</div><div class="home-card-meta">vie., 31 jul. - 8:30 PM</div><div class="home-card-note">Auditorio Nacional</div></div>
+        </a>
+      </div>
+      <div class="home-category-card">
+        <div class="home-category-card-head"><b>Teatro</b><a class="sm" href="pages/teatro.html">Ver obras</a></div>
+        <a href="pages/teatro.html" class="home-event-card" style="--photo:url('https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=80')">
+          <div class="home-card-photo"><span class="home-heart" role="button" tabindex="0" data-favorite-login aria-label="Guardar en favoritos">&#9825;</span></div>
+          <div class="home-card-body"><div class="home-card-title">Temporada Sinfonica</div><div class="home-card-meta">vie., 3 jul. - 8:00 PM</div><div class="home-card-note">Teatro Nacional</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="cols">
+    <div><a href="index.html" class="logo"><img src="assets/images/transty-header-logo.svg" alt="TransY"></a><div class="sm muted mt-s" style="max-width:320px">Reventa de tickets humana. Costa Rica.</div></div>
+    <div class="col gap-s"><div class="eyebrow">Explora</div><a class="sm" href="pages/agenda.html">Agenda</a><a class="sm" href="pages/conciertos.html">Conciertos</a><a class="sm" href="pages/deportes.html">Deportes</a><a class="sm" href="pages/after-hours.html">After Hours</a></div>
+    <div class="col gap-s"><div class="eyebrow">Cultura</div><a class="sm" href="pages/comedia.html">Comedia</a><a class="sm" href="pages/teatro.html">Teatro</a><a class="sm" href="pages/agenda.html">Agenda</a></div>
+    <div class="col gap-s"><div class="eyebrow">Cuenta</div><a class="sm" href="pages/login.html">Entrar</a><a class="sm" href="pages/vender.html">Vender</a><a class="sm" href="pages/mi-transy.html">Mi TransY</a></div>
+  </div>
+  <div class="copy"><span>&copy; 2026 TransY - Costa Rica</span><span>Eventos recomendados en San Jose</span></div>
+</footer>
+
+<script>
+(function(){
+  const root = document.querySelector('[data-home]');
+  if(!root) return;
+
+  const slides = Array.from(document.querySelectorAll('[data-banner-slide]'));
+  const dots = Array.from(document.querySelectorAll('[data-banner-dot]'));
+  let activeSlide = 0;
+  let bannerTimer;
+
+  function showSlide(next){
+    if(!slides.length) return;
+    activeSlide = (next + slides.length) % slides.length;
+    slides.forEach((slide, index) => slide.classList.toggle('is-active', index === activeSlide));
+    dots.forEach((dot, index) => dot.classList.toggle('is-active', index === activeSlide));
+  }
+
+  function restartBanner(){
+    clearInterval(bannerTimer);
+    bannerTimer = setInterval(() => showSlide(activeSlide + 1), 5200);
+  }
+
+  document.querySelector('[data-banner-prev]')?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    showSlide(activeSlide - 1);
+    restartBanner();
+  });
+
+  document.querySelector('[data-banner-next]')?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    showSlide(activeSlide + 1);
+    restartBanner();
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      showSlide(Number(dot.dataset.bannerDot || 0));
+      restartBanner();
+    });
+  });
+  restartBanner();
+
+  root.addEventListener('click', event => {
+    const favorite = event.target.closest('[data-favorite-login]');
+    if(!favorite) return;
+    event.preventDefault();
+    event.stopPropagation();
+    location.href = 'pages/login.html?next=index.html';
+  });
+
+  root.addEventListener('keydown', event => {
+    const favorite = event.target.closest('[data-favorite-login]');
+    if(!favorite || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    location.href = 'pages/login.html?next=index.html';
+  });
+
+  root.querySelectorAll('[data-home-carousel]').forEach(carousel => {
+    const track = carousel.querySelector('[data-home-track]');
+    if(!track) return;
+    Array.from(track.children).forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.homeClone = 'true';
+      track.appendChild(clone);
+    });
+
+    carousel.querySelector('[data-carousel-next]')?.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const visibleItems = Array.from(track.children).filter(item => !item.hidden);
+      if(visibleItems.length < 2) return;
+      track.style.animationPlayState = 'paused';
+      track.appendChild(visibleItems[0]);
+      window.setTimeout(() => {
+        track.style.animationPlayState = '';
+      }, 500);
+    });
+  });
+
+  const search = root.querySelector('[data-home-search]');
+  const city = root.querySelector('[data-home-city]');
+  const when = root.querySelector('[data-home-when]');
+  const count = root.querySelector('[data-home-count]');
+  const empty = root.querySelector('[data-home-empty]');
+  const filterButtons = Array.from(root.querySelectorAll('[data-home-filter]'));
+  let activeCategory = 'Todos';
+
+  function norm(value){
+    return String(value || '').toLowerCase().trim();
+  }
+
+  function applyFilters(){
+    const query = norm(search?.value);
+    const cityValue = city?.value || 'all';
+    const whenValue = when?.value || 'all';
+    let visible = 0;
+
+    root.querySelectorAll('[data-home-event]').forEach(card => {
+      const categoryOk = activeCategory === 'Todos' || card.dataset.category === activeCategory;
+      const cityOk = cityValue === 'all' || card.dataset.city === cityValue;
+      const whenOk = whenValue === 'all' || norm(card.dataset.when).includes(whenValue);
+      const text = norm([
+        card.textContent,
+        card.dataset.category,
+        card.dataset.city,
+        card.dataset.keywords
+      ].join(' '));
+      const searchOk = !query || text.includes(query);
+      const show = categoryOk && cityOk && whenOk && searchOk;
+      card.hidden = !show;
+      if(show && !card.dataset.homeClone) visible += 1;
+    });
+
+    if(count) count.textContent = `${visible} evento${visible === 1 ? '' : 's'}`;
+    if(empty) empty.hidden = visible !== 0;
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      activeCategory = button.dataset.homeFilter || 'Todos';
+      filterButtons.forEach(item => item.classList.toggle('is-active', item === button));
+      applyFilters();
+    });
+  });
+
+  search?.addEventListener('input', applyFilters);
+  city?.addEventListener('change', applyFilters);
+  when?.addEventListener('change', applyFilters);
+  root.querySelector('[data-home-submit]')?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    applyFilters();
+  });
+  applyFilters();
+})();
+</script>
+<script src="assets/js/app.js"></script>
+
+</body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elige asiento · TransY</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <div style="flex:1"></div>
+  <div class="row gap-s">
+    <span class="chip sm">Paso 1 de 3 · Asientos</span>
+    <span class="chip sm accent" id="timer">⏱ 09:47</span>
+  </div>
+</div></nav>
+
+<div class="wrap" style="padding:22px 28px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px">
+  <div>
+    <div class="row sb" style="margin-bottom:10px">
+      <div>
+        <div class="sm muted">Bad Bunny · Most Wanted Tour</div>
+        <h2 class="h-display" style="font-size:clamp(24px,3vw,32px);margin:4px 0 0;line-height:1.1">Estadio Nacional · Zona Oeste</h2>
+        <div class="mono sm muted mt-s">SÁB 14 JUN · 20:30 · SAN JOSÉ</div>
+      </div>
+      <a href="evento.html" class="btn ghost sm">← volver</a>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px">
+      <div class="eyebrow" style="margin-bottom:10px">plano · haz click en un asiento disponible</div>
+      <svg viewBox="0 0 560 360" style="width:100%;height:auto">
+        <rect x="8" y="8" width="544" height="344" fill="#fafaf6" stroke="#e7e7e5" rx="10"/>
+        <rect x="180" y="16" width="200" height="36" fill="#0b0d10" rx="4"/>
+        <text x="280" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#e8ff3a" letter-spacing="2">ESCENARIO</text>
+        <text x="280" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6b7280">Zona Norte · filas 10-20</text>
+      </svg>
+
+      <!-- seat grid -->
+      <div id="seatGrid" style="display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:14px;padding:0 20px"></div>
+
+      <div class="row gap-s mt" style="flex-wrap:wrap;gap:14px;margin-top:14px">
+        <span class="row sm muted" style="gap:6px"><span class="seat"></span>disponible</span>
+        <span class="row sm muted" style="gap:6px"><span class="seat sel"></span>seleccionado</span>
+        <span class="row sm muted" style="gap:6px"><span class="seat sold"></span>vendido</span>
+        <span class="row sm muted" style="gap:6px"><span class="seat vip"></span>VIP</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px">
+      <div class="kpi" style="padding:10px 14px"><div class="l">Capacidad</div><div class="v" style="font-size:22px">65k</div></div>
+      <div class="kpi" style="padding:10px 14px"><div class="l">Edad</div><div class="v" style="font-size:22px">+15</div></div>
+      <div class="kpi" style="padding:10px 14px"><div class="l">Puerta</div><div class="v" style="font-size:22px">19:00</div></div>
+      <div class="kpi" style="padding:10px 14px"><div class="l">Duración</div><div class="v" style="font-size:22px">~3h</div></div>
+    </div>
+  </div>
+
+  <aside>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:80px">
+      <div class="row sb"><div class="eyebrow">tu reserva</div><span class="chip sm accent" id="timer2">⏱ 09:47</span></div>
+      <h3 class="h-display" style="font-size:28px;margin:8px 0 2px">Norte · Fila 15</h3>
+      <div class="sm muted" id="selLbl">selecciona asientos</div>
+
+      <hr class="hr">
+      <div class="eyebrow" style="margin-bottom:6px">tus asientos</div>
+      <div id="selList" class="col gap-s sm" style="min-height:40px;color:var(--muted)"><div>ningún asiento seleccionado</div></div>
+
+      <hr class="hr">
+      <div class="col gap-s sm">
+        <div class="row sb"><span class="muted">Subtotal</span><b id="sub">$0</b></div>
+        <div class="row sb"><span class="muted">Fee transy (5%)</span><b id="fee">$0</b></div>
+        <hr class="hr" style="margin:4px 0">
+        <div class="row sb"><b>Total</b><b class="h-display" style="font-size:24px" id="total">$0</b></div>
+      </div>
+
+      <a href="checkout.html" id="cta" class="btn solid block lg" style="margin-top:16px;opacity:.4;pointer-events:none">Continuar al pago →</a>
+      <div class="center sm muted mt-s">se libera tu reserva si no pagas en 10 min</div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer"><div class="copy"><span>© 2026 TransY</span></div></footer>
+
+<script>
+// generate seat grid
+(function(){
+  const grid = document.getElementById('seatGrid');
+  const PRICE = 1480;
+  const ROWS = 8, COLS = 20;
+  const sold = new Set(['0-3','0-4','1-7','1-8','1-9','2-12','3-5','3-6','4-14','4-15','4-16','5-2','5-19','6-8','7-11','7-12','2-2','2-3','6-0','6-1']);
+  const vip = new Set(['0-9','0-10','0-11']);
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const k = r+'-'+c;
+      const s = document.createElement('div');
+      s.className = 'seat' + (sold.has(k)?' sold':vip.has(k)?' vip':'');
+      s.dataset.k = k;
+      s.dataset.row = r+1;
+      s.dataset.col = c+1;
+      s.title = `Fila ${r+1} · Asiento ${c+1}`;
+      grid.appendChild(s);
+    }
+  }
+  const selected = new Set();
+  function update(){
+    const n = selected.size;
+    const sub = n*PRICE;
+    const fee = Math.round(sub*0.05);
+    document.getElementById('sub').textContent = '$'+sub.toLocaleString();
+    document.getElementById('fee').textContent = '$'+fee.toLocaleString();
+    document.getElementById('total').textContent = '$'+(sub+fee).toLocaleString();
+    document.getElementById('selLbl').textContent = n ? `${n} asiento${n>1?'s':''} seleccionado${n>1?'s':''}` : 'selecciona asientos';
+    const list = document.getElementById('selList');
+    if(!n){ list.innerHTML='<div>ningún asiento seleccionado</div>'; list.style.color='var(--muted)'; }
+    else {
+      list.style.color='var(--ink)';
+      list.innerHTML = [...selected].map(k=>{
+        const [r,c]=k.split('-').map(Number);
+        return `<div class="row sb"><span>Fila ${r+1} · Asiento ${c+1}</span><span>$${PRICE.toLocaleString()}</span></div>`;
+      }).join('');
+    }
+    const cta = document.getElementById('cta');
+    if(n){ cta.style.opacity=1; cta.style.pointerEvents='auto'; }
+    else { cta.style.opacity=.4; cta.style.pointerEvents='none'; }
+    try{ localStorage.setItem('transy_order', JSON.stringify({seats:[...selected],total:sub+fee,event:'Bad Bunny · Most Wanted'})); }catch(e){}
+  }
+  grid.addEventListener('click', e=>{
+    const s = e.target.closest('.seat'); if(!s) return;
+    if(s.classList.contains('sold')) return;
+    const k = s.dataset.k;
+    if(selected.has(k)){ selected.delete(k); s.classList.remove('sel'); }
+    else { if(selected.size>=6) return; selected.add(k); s.classList.add('sel'); }
+    update();
+  });
+  // timer
+  let t = 10*60-13;
+  function fmt(s){const m=Math.floor(s/60),x=s%60;return `⏱ ${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`}
+  setInterval(()=>{ t=Math.max(0,t-1); document.getElementById('timer').textContent=fmt(t); document.getElementById('timer2').textContent=fmt(t); },1000);
+})();
+</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

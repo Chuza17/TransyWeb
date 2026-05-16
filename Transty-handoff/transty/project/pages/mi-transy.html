@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi TransY - Cuenta y perfil</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body data-requires-auth="true">
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="agenda.html" class="link">Agenda</a>
+  <a href="conciertos.html" class="link">Conciertos</a>
+  <a href="deportes.html" class="link">Deportes</a>
+  <a href="after-hours.html" class="link">After Hours</a>
+  <a href="comedia.html" class="link">Comedia</a>
+  <a href="teatro.html" class="link">Teatro</a>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    buscar eventos, artistas o venues...
+  </div>
+  <div class="right">
+    <a href="mi-transy.html" class="btn ghost sm">Mi TransY</a>
+    <a href="vender.html" class="btn accent sm">Vender</a>
+    <button class="btn ghost sm" type="button" data-logout>Salir</button>
+  </div>
+</div></nav>
+
+<main class="wrap account-shell">
+  <section class="account-hero">
+    <div class="account-card">
+      <div class="account-profile">
+        <div class="account-avatar" aria-hidden="true">A</div>
+        <div>
+          <div class="eyebrow">Mi TransY</div>
+          <h1 class="h-display" style="font-size:clamp(42px,5vw,64px);margin:4px 0 0;line-height:1.02">Hola, <span data-user-name>Ana G.</span></h1>
+          <div class="sm muted mt-s" data-user-email>ana@transy.cr</div>
+          <div class="row mt" style="flex-wrap:wrap">
+            <span class="chip accent">Cuenta verificada</span>
+            <span class="chip">2-step pendiente</span>
+            <span class="chip">Costa Rica</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="account-card">
+      <div class="eyebrow">Resumen</div>
+      <div class="account-kpis mt">
+        <div class="account-mini-kpi"><b>3</b><div class="tiny muted">tickets activos</div></div>
+        <div class="account-mini-kpi"><b>8</b><div class="tiny muted">favoritos</div></div>
+        <div class="account-mini-kpi"><b>2</b><div class="tiny muted">ventas</div></div>
+      </div>
+      <a href="vender.html" class="btn accent block mt">Vender un ticket -></a>
+    </aside>
+  </section>
+
+  <nav class="account-tabs" aria-label="Navegacion de Mi TransY">
+    <a href="#tickets" class="on">Mis tickets</a>
+    <a href="#agenda">Mi agenda</a>
+    <a href="#conciertos">Mis conciertos</a>
+    <a href="#ventas">Mis ventas</a>
+    <a href="#perfil">Perfil</a>
+    <a href="#configuracion">Configuracion</a>
+  </nav>
+
+  <section class="account-section account-view" id="tickets" data-account-view="tickets">
+    <div class="account-section-head">
+      <div>
+        <div class="eyebrow">Mis tickets</div>
+        <div class="home-carousel-title">Tus proximos accesos</div>
+      </div>
+      <span class="sm muted">3 proximos - 8 pasados</span>
+    </div>
+    <div class="account-grid">
+      <div class="ticket">
+        <div class="top"><div class="mono sm">PROXIMO - en 52 dias</div><div class="h-display" style="font-size:24px;margin-top:4px">Bad Bunny</div><div class="mono sm">Most Wanted Tour</div></div>
+        <div class="body"><div class="cell"><div class="l">FECHA</div><div class="v">14 JUN</div></div><div class="cell"><div class="l">VENUE</div><div class="v" style="font-size:13px">Est. Nacional</div></div><div class="cell"><div class="l">ASIENTO</div><div class="v">O-15</div></div></div>
+        <div style="padding:12px 16px;border-top:1px dashed var(--ink);display:flex;gap:8px"><button class="btn sm block" type="button" data-toast="QR listo para presentar en puerta.">Ver QR</button><a href="vender.html" class="btn sm ghost">Vender</a></div>
+      </div>
+      <div class="ticket">
+        <div class="top" style="background:#fff;border-bottom:1px dashed var(--ink)"><div class="mono sm">PROXIMO - en 71 dias</div><div class="h-display" style="font-size:24px;margin-top:4px">Rosalia</div><div class="mono sm">Motomami World Tour</div></div>
+        <div class="body"><div class="cell"><div class="l">FECHA</div><div class="v">3 JUL</div></div><div class="cell"><div class="l">VENUE</div><div class="v" style="font-size:13px">Teatro Nac.</div></div><div class="cell"><div class="l">ASIENTO</div><div class="v">B-3</div></div></div>
+        <div style="padding:12px 16px;border-top:1px dashed var(--ink);display:flex;gap:8px"><button class="btn sm block" type="button" data-toast="QR listo para presentar en puerta.">Ver QR</button><a href="vender.html" class="btn sm ghost">Vender</a></div>
+      </div>
+      <div class="ticket">
+        <div class="top" style="background:#fff;border-bottom:1px dashed var(--ink)"><div class="mono sm">PROXIMO - en 98 dias</div><div class="h-display" style="font-size:24px;margin-top:4px">Karol G</div><div class="mono sm">Manana Sera Bonito</div></div>
+        <div class="body"><div class="cell"><div class="l">FECHA</div><div class="v">18 JUL</div></div><div class="cell"><div class="l">VENUE</div><div class="v" style="font-size:13px">Est. Nacional</div></div><div class="cell"><div class="l">ASIENTO</div><div class="v">A-22</div></div></div>
+        <div style="padding:12px 16px;border-top:1px dashed var(--ink);display:flex;gap:8px"><button class="btn sm block" type="button" data-toast="QR listo para presentar en puerta.">Ver QR</button><a href="vender.html" class="btn sm ghost">Vender</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-section account-view" id="agenda" data-account-view="agenda" hidden>
+    <div class="account-section-head">
+      <div><div class="eyebrow">Mi agenda</div><div class="home-carousel-title">Tus me gusta y eventos guardados</div></div>
+      <a href="agenda.html" class="sm">Explorar agenda -></a>
+    </div>
+    <div class="account-list">
+      <a href="evento.html" class="account-row"><div><strong>Malpais</strong><div class="sm muted">Parque Viva - sab. 21 jun. - Guardado hace 2 dias</div></div><span class="chip accent">Concierto</span></a>
+      <a href="deportes.html" class="account-row"><div><strong>La Sele vs Panama</strong><div class="sm muted">Estadio Nacional - dom. 12 jul. - Te avisamos si baja de precio</div></div><span class="chip">Deportes</span></a>
+      <a href="after-hours.html" class="account-row"><div><strong>Antik Warehouse Night</strong><div class="sm muted">La California - sab. 27 jun. - 3 listings nuevos</div></div><span class="chip">After Hours</span></a>
+    </div>
+  </section>
+
+  <section class="account-section account-view" id="conciertos" data-account-view="conciertos" hidden>
+    <div class="account-section-head">
+      <div><div class="eyebrow">Mis conciertos</div><div class="home-carousel-title">Musica que sigues</div></div>
+      <a href="conciertos.html" class="sm">Ver conciertos -></a>
+    </div>
+    <div class="account-grid">
+      <a href="conciertos.html" class="card"><div class="img"><span class="label">ESTADIO NACIONAL</span></div><div class="pad"><div class="date">SAB 18 JUL</div><div class="title">Karol G</div><div class="venue">San Jose</div><div class="foot"><span class="chip sm">alerta activa</span><b>desde ₡58,000</b></div></div></a>
+      <a href="evento.html" class="card"><div class="img dark"><span class="label">PARQUE VIVA</span></div><div class="pad"><div class="date">SAB 21 JUN</div><div class="title">Malpais</div><div class="venue">Alajuela</div><div class="foot"><span class="chip sm">comprado</span><b>2 tickets</b></div></div></a>
+      <a href="conciertos.html" class="card"><div class="img"><span class="label">PEPPER CLUB</span></div><div class="pad"><div class="date">VIE 25 JUL</div><div class="title">Trueno</div><div class="venue">Zapote</div><div class="foot"><span class="chip sm">favorito</span><b>desde ₡22,000</b></div></div></a>
+    </div>
+  </section>
+
+  <section class="account-section account-view" id="ventas" data-account-view="ventas" hidden>
+    <div class="account-section-head">
+      <div><div class="eyebrow">Mis ventas</div><div class="home-carousel-title">Listings, pagos y actividad</div></div>
+      <a href="vender.html" class="btn accent sm">Publicar ticket</a>
+    </div>
+    <div class="account-list">
+      <div class="account-row"><div><strong>Bad Bunny - Zona Oeste O-16</strong><div class="sm muted">Activo - 23 vistas - recomendado ₡68,000</div></div><span class="status pend"><span class="d"></span>En venta</span></div>
+      <div class="account-row"><div><strong>Rosalia - B-4</strong><div class="sm muted">En revision de transferencia - pago estimado 24h despues del evento</div></div><span class="status paid"><span class="d"></span>Vendido</span></div>
+      <div class="account-row"><div><strong>Historial de pagos</strong><div class="sm muted">Cuenta bancaria, facturas, retiros y reembolsos.</div></div><button class="btn ghost sm" type="button">Administrar</button></div>
+    </div>
+  </section>
+
+  <section class="account-section account-view" id="perfil" data-account-view="perfil" hidden>
+    <div class="account-section-head">
+      <div><div class="eyebrow">Perfil</div><div class="home-carousel-title">Datos publicos y contacto</div></div>
+      <button class="btn solid sm" type="button" data-toast="Cambios de perfil guardados en modo prototipo.">Guardar cambios</button>
+    </div>
+    <div class="account-settings">
+      <div class="settings-group">
+        <div class="row sb"><div><b>Foto de perfil</b><div class="sm muted">PNG o JPG. Se usa en compras, ventas y soporte.</div></div><button class="btn ghost sm" type="button">Subir foto</button></div>
+        <label><div class="sm muted">Nombre visible</div><input class="input" value="Ana G."></label>
+        <label><div class="sm muted">Nombre de usuario</div><input class="input" value="@ana-transy"></label>
+        <div class="chip">Solo puedes cambiar tu nombre de usuario una vez al ano. Proximo cambio: 1 mayo 2027.</div>
+      </div>
+      <div class="settings-group">
+        <label><div class="sm muted">Correo</div><input class="input" type="email" value="ana@transy.cr"></label>
+        <label><div class="sm muted">Telefono</div><input class="input" type="tel" value="+506 8888 0000"></label>
+        <label><div class="sm muted">Zona principal</div><select class="input"><option>San Jose</option><option>Alajuela</option><option>Heredia</option><option>Cartago</option></select></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-section account-view" id="configuracion" data-account-view="configuracion" hidden>
+    <div class="account-section-head">
+      <div><div class="eyebrow">Configuracion</div><div class="home-carousel-title">Seguridad, privacidad y uso de la pagina</div></div>
+    </div>
+    <div class="account-settings">
+      <div class="settings-group">
+        <b>Seguridad</b>
+        <div class="settings-line"><div><strong>2-step verification</strong><div class="sm muted">Codigo por SMS o app autenticadora al entrar.</div></div><label class="switch"><input type="checkbox"><span></span></label></div>
+        <div class="settings-line"><div><strong>Cambiar contrasena</strong><div class="sm muted">Ultimo cambio hace 4 meses.</div></div><button class="btn ghost sm" type="button">Cambiar</button></div>
+        <div class="settings-line"><div><strong>Dispositivos conectados</strong><div class="sm muted">2 sesiones activas: Chrome Windows, iPhone.</div></div><button class="btn ghost sm" type="button">Revisar</button></div>
+        <div class="settings-line"><div><strong>Alertas de seguridad</strong><div class="sm muted">Entradas nuevas, retiros y cambios de cuenta.</div></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+      </div>
+      <div class="settings-group">
+        <b>Uso de la pagina</b>
+        <div class="settings-line"><div><strong>Modo nocturno</strong><div class="sm muted">Reduce brillo y cambia fondos a tonos oscuros.</div></div><label class="switch"><input type="checkbox" data-dark-toggle><span></span></label></div>
+        <div class="settings-line"><div><strong>Idioma</strong><div class="sm muted">Espanol Costa Rica.</div></div><button class="btn ghost sm" type="button">Editar</button></div>
+        <div class="settings-line"><div><strong>Moneda</strong><div class="sm muted">Colones costarricenses (CRC).</div></div><span class="chip">CRC</span></div>
+        <div class="settings-line"><div><strong>Notificaciones</strong><div class="sm muted">Precio bajo, favoritos, ventas y recordatorios.</div></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+        <div class="settings-line"><div><strong>Privacidad</strong><div class="sm muted">Perfil privado, historial, recomendaciones y datos.</div></div><button class="btn ghost sm" type="button">Configurar</button></div>
+        <div class="settings-line"><div><strong>Datos de cuenta</strong><div class="sm muted">Descargar datos o solicitar eliminacion de cuenta.</div></div><button class="btn ghost sm" type="button">Ver</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="copy"><span>&copy; 2026 TransY</span><span>Mi TransY</span></div></footer>
+<script>
+(function(){
+  const links = Array.from(document.querySelectorAll('.account-tabs a'));
+  const views = Array.from(document.querySelectorAll('[data-account-view]'));
+  const validViews = new Set(views.map(view => view.dataset.accountView));
+
+  function render(viewName, push){
+    const next = validViews.has(viewName) ? viewName : 'tickets';
+    views.forEach(view => {
+      view.hidden = view.dataset.accountView !== next;
+    });
+    links.forEach(link => {
+      link.classList.toggle('on', link.getAttribute('href') === `#${next}`);
+    });
+    if(push){
+      history.pushState(null, '', `#${next}`);
+    }
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      render(link.getAttribute('href').replace('#', ''), true);
+    });
+  });
+  window.addEventListener('popstate', () => render((location.hash || '#tickets').slice(1), false));
+  render((location.hash || '#tickets').slice(1), false);
+
+  document.querySelector('[data-dark-toggle]')?.addEventListener('change', event => {
+    document.documentElement.style.filter = event.target.checked ? 'invert(.92) hue-rotate(180deg)' : '';
+    if(window.TransY) window.TransY.toast(event.target.checked ? 'Modo nocturno activado.' : 'Modo nocturno desactivado.');
+  });
+})();
+</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

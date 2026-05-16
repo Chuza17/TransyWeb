@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · TransY</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body data-requires-auth="true">
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <div style="flex:1"></div>
+  <div class="row gap-s">
+    <span class="chip sm">1 · tickets ✓</span>
+    <span class="chip sm dark">2 · pago</span>
+    <span class="chip sm">3 · entrega</span>
+    <span class="chip sm accent" id="timer">⏱ 08:22</span>
+  </div>
+</div></nav>
+
+<div class="wrap" style="padding:28px 28px;display:grid;grid-template-columns:1fr 400px;gap:30px">
+  <form id="payForm">
+    <div class="eyebrow">Paso 2 de 3</div>
+    <h1 class="h-display" style="font-size:clamp(34px,4.5vw,48px);margin:6px 0 0;line-height:1.05">¿Cómo pagas?</h1>
+    <div class="sm muted mt-s">Encriptamos tus datos. No guardamos CVV. Apple Pay y SPEI disponibles.</div>
+
+    <div class="mt-l" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+      <label class="row" style="padding:16px;border:2px solid var(--ink);border-radius:12px;background:#fff;gap:12px;cursor:pointer">
+        <input type="radio" name="m" checked>
+        <div style="flex:1"><div class="row sb"><b>Tarjeta</b><span class="sm muted">Visa · Master · Amex</span></div><div class="sm muted mt-s">sin comisión adicional</div></div>
+      </label>
+      <label class="row" style="padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;gap:12px;cursor:pointer">
+        <input type="radio" name="m"><div style="flex:1"><b>Apple Pay</b><div class="sm muted mt-s">toca para autorizar</div></div>
+      </label>
+      <label class="row" style="padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;gap:12px;cursor:pointer">
+        <input type="radio" name="m"><div style="flex:1"><b>SPEI</b><div class="sm muted mt-s">transferencia · CLABE 15 min</div></div>
+      </label>
+      <label class="row" style="padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;gap:12px;cursor:pointer">
+        <input type="radio" name="m"><div style="flex:1"><b>OXXO</b><div class="sm muted mt-s">efectivo · 24h</div></div>
+      </label>
+    </div>
+
+    <div class="mt-l">
+      <div class="eyebrow" style="margin-bottom:10px">datos de tarjeta</div>
+      <div style="display:grid;gap:10px">
+        <label class="col gap-s"><span class="sm muted">Número de tarjeta</span>
+          <div class="field-row"><input placeholder="4242 4242 4242 4242" required><span class="mono sm muted">VISA</span></div>
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px">
+          <label class="col gap-s"><span class="sm muted">MM / AA</span><input class="input" placeholder="09 / 28" required></label>
+          <label class="col gap-s"><span class="sm muted">CVV</span><input class="input" placeholder="•••" required></label>
+          <label class="col gap-s"><span class="sm muted">Nombre</span><input class="input" placeholder="Ana García López" required></label>
+        </div>
+        <label class="col gap-s"><span class="sm muted">Email para recibir tickets</span><input class="input" type="email" placeholder="ana@ejemplo.com" required></label>
+      </div>
+    </div>
+
+    <div class="row sb mt-l" style="margin-top:28px">
+      <a href="asientos.html" class="btn">← volver a tickets</a>
+      <button type="submit" class="btn solid lg">Pagar <span id="cta-total">$2,835</span> →</button>
+    </div>
+    <div class="row gap-s mt sm muted" style="gap:20px"><span>🔒 pago 3DS</span><span>● garantía transy</span><span>● fees incluidos</span></div>
+  </form>
+
+  <aside>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:80px">
+      <div class="eyebrow">tu pedido</div>
+      <div class="row gap-s mt" style="gap:12px">
+        <div class="media" style="width:68px;height:68px;border-radius:10px;flex:0 0 68px"></div>
+        <div><div class="h-display" style="font-size:20px;line-height:1.1" id="evt">Bad Bunny</div><div class="sm muted">Most Wanted Tour</div><div class="mono sm mt-s">SAT 14 JUN · ESTADIO NACIONAL</div></div>
+      </div>
+      <hr class="hr">
+      <div class="eyebrow" style="margin-bottom:6px">asientos</div>
+      <div id="seatLines" class="col gap-s sm"></div>
+      <hr class="hr">
+      <div class="col gap-s sm">
+        <div class="row sb"><span class="muted">Subtotal</span><b id="sub">$2,960</b></div>
+        <div class="row sb"><span class="muted">Fee transy (5%)</span><b id="fee">$148</b></div>
+        <hr class="hr" style="margin:4px 0">
+        <div class="row sb"><b>Total</b><b class="h-display" style="font-size:24px" id="total">$2,835</b></div>
+        <div class="sm muted">MXN · impuestos incluidos</div>
+      </div>
+      <hr class="hr">
+      <div class="row gap-s sm" style="flex-wrap:wrap"><span class="chip sm">🔒 garantía</span><span class="chip sm">↻ reembolsable</span><span class="chip sm">📱 e-ticket</span></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer"><div class="copy"><span>© 2026 TransY</span></div></footer>
+
+<script>
+(function(){
+  let order;
+  try{ order = JSON.parse(localStorage.getItem('transy_order')||'null'); }catch(e){}
+  if(!order || !order.seats || !order.seats.length){
+    order = {seats:['0-14','0-15'], total:3108, event:'Bad Bunny · Most Wanted'};
+  }
+  const P = 1480;
+  const lines = order.seats.map(k=>{
+    const [r,c]=k.split('-').map(Number);
+    return `<div class="row sb"><span class="muted">Fila ${r+1} · #${c+1}</span><span>$${P.toLocaleString()}</span></div>`;
+  }).join('');
+  document.getElementById('seatLines').innerHTML = lines;
+  const sub = order.seats.length*P;
+  const fee = Math.round(sub*0.05);
+  const tot = sub+fee;
+  document.getElementById('sub').textContent = '$'+sub.toLocaleString();
+  document.getElementById('fee').textContent = '$'+fee.toLocaleString();
+  document.getElementById('total').textContent = '$'+tot.toLocaleString();
+  document.getElementById('cta-total').textContent = '$'+tot.toLocaleString();
+  document.getElementById('evt').textContent = order.event.split(' · ')[0];
+  document.getElementById('payForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    window.location.href = 'confirmacion.html';
+  });
+  // timer
+  let t=8*60+22;
+  function fmt(s){const m=Math.floor(s/60),x=s%60;return `⏱ ${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`}
+  setInterval(()=>{ t=Math.max(0,t-1); document.getElementById('timer').textContent=fmt(t); },1000);
+})();
+</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

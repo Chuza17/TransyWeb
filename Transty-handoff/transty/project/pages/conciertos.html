@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conciertos · TransY Costa Rica</title>
+<link rel="stylesheet" href="../assets/css/app.css">
+</head><body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a>
+  <a href="agenda.html" class="link">Agenda</a>
+  <a href="conciertos.html" class="link on">Conciertos</a>
+  <a href="deportes.html" class="link">Deportes</a>
+  <a href="after-hours.html" class="link">After Hours</a>
+  <a href="comedia.html" class="link">Comedia</a>
+  <a href="teatro.html" class="link">Teatro</a>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>buscar…</div>
+  <div class="right">
+    <a href="mi-transy.html" class="btn ghost sm" data-auth-show hidden>Mi TransY</a>
+    <a href="vender.html" class="btn accent sm" data-auth-show hidden>Vender</a>
+    <a href="login.html" class="btn solid sm" data-guest-show>Entrar</a>
+    <button class="btn ghost sm" type="button" data-auth-show data-logout hidden>Salir</button>
+  </div>
+</div></nav>
+
+<div class="wrap" style="padding-top:28px">
+  <div class="sm muted">Inicio / <b style="color:var(--ink)">Conciertos</b></div>
+  <div class="row sb mt" style="align-items:flex-end">
+    <div>
+      <h1 class="h-display" style="font-size:clamp(38px,5vw,56px);margin:0 0 14px;line-height:1.05">Conciertos en Costa Rica</h1>
+      <div class="sm muted">142 eventos · de hoy a diciembre 2026</div>
+    </div>
+    <div class="row gap-s">
+      <button class="btn sm" type="button" data-toast="Vista grid activa.">◻ grid</button>
+      <button class="btn ghost sm" type="button" data-toast="La vista lista esta en preparacion.">☰ lista</button>
+      <button class="btn ghost sm" type="button" data-toast="El mapa de eventos esta en preparacion.">📍 mapa</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:20px;padding-bottom:40px;display:grid;grid-template-columns:220px 1fr;gap:30px">
+  <aside>
+    <div class="eyebrow" style="margin-bottom:8px">Fecha</div>
+    <div class="col gap-s">
+      <label class="row sm" style="gap:8px"><input type="radio" name="f" checked>Cualquier fecha</label>
+      <label class="row sm" style="gap:8px"><input type="radio" name="f">Hoy</label>
+      <label class="row sm" style="gap:8px"><input type="radio" name="f">Este fin de semana</label>
+      <label class="row sm" style="gap:8px"><input type="radio" name="f">Este mes</label>
+    </div>
+    <hr class="hr">
+    <div class="eyebrow" style="margin-bottom:8px">Precio</div>
+    <div class="row sb sm muted"><span>$0</span><span>$5,000+</span></div>
+    <input type="range" min="0" max="70000" value="70000" step="1000" style="width:100%;margin-top:6px">
+    <div class="sm mt-s"><b>$0 – $2,500</b></div>
+    <hr class="hr">
+    <div class="eyebrow" style="margin-bottom:8px">Género</div>
+    <div class="row gap-s" style="flex-wrap:wrap">
+      <span class="chip sm dark">reggaetón</span><span class="chip sm">rock</span><span class="chip sm">pop</span><span class="chip sm">electrónica</span><span class="chip sm">corridos</span><span class="chip sm">jazz</span>
+    </div>
+    <hr class="hr">
+    <div class="eyebrow" style="margin-bottom:8px">Venue</div>
+    <div class="col gap-s sm">
+      <label class="row" style="gap:8px"><input type="checkbox" checked>Estadio Nacional (12)</label>
+      <label class="row" style="gap:8px"><input type="checkbox" checked>Parque Viva (8)</label>
+      <label class="row" style="gap:8px"><input type="checkbox" checked>Pepper Club (6)</label>
+      <label class="row" style="gap:8px"><input type="checkbox" checked>Teatro Nacional (4)</label>
+      <a class="sm">ver 14 más</a>
+    </div>
+    <hr class="hr">
+    <button class="btn block" type="button" data-toast="Filtros restablecidos.">Limpiar filtros</button>
+  </aside>
+
+  <div class="listing-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <a href="evento.html" class="card"><div class="img"><span class="label">BAD BUNNY</span></div><div class="pad"><div class="date">SAT 14 JUN · 20:30</div><div class="title">Bad Bunny</div><div class="venue">Estadio Nacional · San José</div><div class="foot"><span class="chip sm">312 tickets</span><b>desde ₡68,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">MALPAÍS</span></div><div class="pad"><div class="date">MON 3 JUL · 21:00</div><div class="title">Malpaís</div><div class="venue">Parque Viva · Alajuela</div><div class="foot"><span class="chip sm">88 tickets</span><b>desde ₡24,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">DEBI NOVA</span></div><div class="pad"><div class="date">SAT 21 JUN · 21:30</div><div class="title">Debi Nova</div><div class="venue">Teatro Popular Melico Salazar</div><div class="foot"><span class="chip sm">142 tickets</span><b>desde ₡18,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">TAME IMPALA</span></div><div class="pad"><div class="date">FRI 5 JUL · 20:00</div><div class="title">Tame Impala</div><div class="venue">Estadio Nacional</div><div class="foot"><span class="chip sm">64 tickets</span><b>desde ₡52,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">KAROL G</span></div><div class="pad"><div class="date">THU 18 JUL · 20:30</div><div class="title">Karol G · Mañana Será Bonito</div><div class="venue">Estadio Nacional</div><div class="foot"><span class="chip sm">284 tickets</span><b>desde ₡58,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img accent"><span class="label">SUITE DOBLE</span></div><div class="pad"><div class="date">WED 10 JUL · 21:00</div><div class="title">Suite Doble</div><div class="venue">Pepper Club · Zapote</div><div class="foot"><span class="chip sm">24 tickets</span><b>desde ₡16,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">TRUENO</span></div><div class="pad"><div class="date">FRI 25 JUL · 22:00</div><div class="title">Trueno</div><div class="venue">Pepper Club</div><div class="foot"><span class="chip sm">98 tickets</span><b>desde ₡22,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img"><span class="label">FESTIVAL</span></div><div class="pad"><div class="date">SAT 19 OCT</div><div class="title">Picnic Festival</div><div class="venue">Centro de Eventos Pedregal</div><div class="foot"><span class="chip sm">pass</span><b>desde ₡45,000</b></div></div></a>
+    <a href="evento.html" class="card"><div class="img dark"><span class="label">FERMÍN</span></div><div class="pad"><div class="date">SUN 4 AUG · 20:00</div><div class="title">Fermín Muguruza</div><div class="venue">Club Peppers</div><div class="foot"><span class="chip sm">42 tickets</span><b>desde ₡20,000</b></div></div></a>
+  </div>
+</div>
+
+<div class="center" style="padding:0 28px 40px"><button class="btn lg" type="button" data-toast="Cargamos todos los eventos del prototipo.">Cargar 20 más</button></div>
+
+<footer class="footer">
+  <div class="cols">
+    <div><a href="../index.html" class="logo"><img src="../assets/images/transty-header-logo.svg" alt="TransY"></a><div class="sm muted mt-s" style="max-width:320px">Reventa de tickets humana. Costa Rica.</div></div>
+    <div class="col gap-s"><div class="eyebrow">Explora</div><a class="sm" href="agenda.html">Agenda</a><a class="sm" href="conciertos.html">Conciertos</a><a class="sm" href="deportes.html">Deportes</a><a class="sm" href="after-hours.html">After Hours</a></div>
+    <div class="col gap-s"><div class="eyebrow">Ayuda</div><a class="sm">Garantía</a><a class="sm">Contacto</a></div>
+    <div class="col gap-s"><div class="eyebrow">Empresa</div><a class="sm">Términos</a><a class="sm">Privacidad</a></div>
+  </div>
+  <div class="copy"><span>© 2026 TransY</span><span>Costa Rica</span></div>
+</footer>
+<script src="../assets/js/app.js"></script>
+</body></html>

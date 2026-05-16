@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1400" />
+<title>Transty · Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#2a2d33;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --paper:#ffffff;
+    --paper-2:#fafafa;
+    --accent:#e8ff3a;
+    --accent-ink:#0f1115;
+    --red:#e0483e;
+    --blue:#1f4bd8;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper-2);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45}
+
+  /* ───── top chrome ───── */
+  .chrome{
+    position:sticky; top:0; z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:16px 28px 0;
+  }
+  .chrome-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{
+    font-family:'Caveat';font-weight:700;font-size:38px;line-height:1;letter-spacing:-.5px;
+    display:inline-flex;align-items:center;
+  }
+  .brand em{
+    background:var(--accent);
+    padding:0 6px;font-style:normal;
+    border:1.5px solid var(--ink);
+    display:inline-block;
+    margin-left:2px;
+  }
+  .slug{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);margin-left:auto}
+  .slug b{color:var(--ink)}
+  .tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:14px;border-bottom:0}
+  .tab{
+    font-family:'Inter';font-weight:500;font-size:13px;
+    background:transparent;border:0;color:var(--muted);
+    padding:10px 14px;cursor:pointer;
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+  .tab .num{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);margin-right:6px}
+  .tab.active .num{color:var(--ink)}
+
+  .legend{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);padding:10px 0 12px}
+  .legend span{display:inline-block;margin-right:18px}
+  .legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);margin-right:6px;vertical-align:middle;border-radius:2px}
+  .legend i.fill{background:var(--accent)}
+  .legend i.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px)}
+
+  /* ───── tweaks panel ───── */
+  .tweaks{
+    position:fixed; right:20px; bottom:20px; z-index:60;
+    background:var(--paper); border:1px solid var(--line);
+    padding:16px 18px; width:280px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    border-radius:12px;
+    display:none;
+  }
+  .tweaks.open{display:block}
+  .tweaks h4{font-family:'Instrument Serif';font-weight:400;font-size:24px;margin:0 0 6px}
+  .tweaks label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:12px;text-transform:uppercase;letter-spacing:.06em}
+  .tweaks .swatches{display:flex;gap:6px;margin-top:6px}
+  .swatch{width:24px;height:24px;border:1px solid var(--line);cursor:pointer;border-radius:6px}
+  .swatch.active{outline:2px solid var(--ink);outline-offset:2px}
+  .tweaks select, .tweaks input[type="range"]{width:100%;margin-top:6px;font-family:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .tweaks .close{position:absolute;top:8px;right:12px;cursor:pointer;font-size:18px;color:var(--muted)}
+
+  /* ───── sections ───── */
+  .section{display:none;padding:28px}
+  .section.active{display:block}
+  .section-header{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  .section-title{font-family:'Instrument Serif';font-weight:400;font-size:40px;line-height:1;margin:0;letter-spacing:-.01em}
+  .section-sub{font-family:'Inter';font-size:14px;color:var(--muted);max-width:680px;line-height:1.5}
+
+  /* ───── wireframe frame ───── */
+  .variants{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .variants.dense{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:1100px){.variants{grid-template-columns:1fr 1fr}}
+  .wf{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .wf-tag{
+    font-family:'JetBrains Mono';font-size:10px;color:var(--muted);
+    padding:12px 14px 0;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.08em;
+  }
+  .wf-title{
+    font-family:'Instrument Serif';font-weight:400;font-size:22px;
+    padding:4px 14px 12px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:8px;
+  }
+  .wf-title small{font-family:'Inter';font-size:12px;color:var(--muted);font-weight:400}
+  .wf-body{padding:16px;min-height:540px;position:relative}
+  .wf-wide .wf-body{min-height:600px}
+
+  /* lo-fi primitives */
+  .box{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+  .box.hatch{background:repeating-linear-gradient(45deg,rgba(15,17,21,.04) 0 1.2px,transparent 1.2px 7px)}
+  .box.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .box.soft{background:var(--paper-2)}
+  .box.accent{background:var(--accent);border-color:var(--ink)}
+  .line{height:1px;background:var(--line);margin:8px 0;border-radius:2px}
+  .line.thin{height:1px;background:var(--line)}
+  .line.short{width:40%}
+  .line.mid{width:70%}
+  .line.dashed{border-top:1px dashed var(--line);height:0;background:transparent}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;font-size:12px;font-weight:500;background:#fff;color:var(--ink-2);
+  }
+  .chip.fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.accent{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+  .chip.ghost{background:transparent}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--ink);border-radius:8px;
+    padding:8px 14px;font-family:inherit;font-weight:500;font-size:13px;
+    background:#fff;cursor:pointer;color:var(--ink);
+  }
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.accent{background:var(--accent);color:var(--ink);border-color:var(--ink)}
+  .btn.ghost{border-color:var(--line);color:var(--ink-2)}
+  .btn.block{display:flex;width:100%;justify-content:center}
+  .ph{
+    background:
+      repeating-linear-gradient(135deg,rgba(15,17,21,.55) 0 1px,transparent 1px 8px),
+      var(--paper-2);
+    border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono';font-size:10px;color:var(--ink-2);
+    text-align:center; padding:6px;
+    position:relative;
+  }
+  .ph::before{content:""; position:absolute; inset:3px; border:1px dashed rgba(15,17,21,.25); border-radius:5px}
+  .row{display:flex;gap:8px;align-items:center}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .grid{display:grid;gap:8px}
+  .scroll-hint{font-family:'JetBrains Mono';font-size:10px;color:var(--muted)}
+
+  .note{
+    position:absolute;
+    font-family:'JetBrains Mono';font-size:10px;
+    background:var(--paper);
+    padding:4px 8px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    white-space:nowrap;
+    border-radius:4px;
+    text-transform:uppercase;letter-spacing:.08em;
+  }
+
+  /* loading tab */
+  .loading-stage{
+    aspect-ratio:4/3; background:var(--paper-2); border-radius:10px;
+    border:1px solid var(--line); position:relative; overflow:hidden;
+    margin-bottom:10px;
+  }
+  .loading-label{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;margin-bottom:14px}
+
+  /* seat map */
+  .seatmap{position:relative;padding:14px;background:#fff;border:1px solid var(--line);border-radius:8px}
+  .seat{width:10px;height:10px;background:#fff;border:1px solid var(--ink);border-radius:2px;display:inline-block;margin:1px}
+  .seat.sold{background:var(--ink)}
+  .seat.sel{background:var(--accent)}
+  .seat.vip{background:var(--red);border-color:var(--red)}
+
+  /* cursor */
+  body.custom-cursor *{cursor:none !important}
+  #cursor{position:fixed;pointer-events:none;z-index:999;transform:translate(-50%,-50%);display:none}
+  body.custom-cursor #cursor{display:block}
+
+  .marquee{
+    display:flex;gap:10px;overflow:hidden;padding:6px 0;
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  }
+  .marquee .ph{flex:0 0 130px;height:86px}
+
+  .y-mark{
+    font-family:'Caveat';font-weight:700;font-size:26px;line-height:1;
+    display:inline-flex;align-items:center;
+  }
+  .y-mark em{
+    background:var(--accent);padding:0 5px;font-style:normal;
+    border:1.2px solid var(--ink);margin-left:2px;font-size:22px;
+  }
+
+  .sep{height:1px;background:var(--line);margin:12px 0}
+
+  table.admin{width:100%;border-collapse:collapse;font-family:'Inter';font-size:13px}
+  table.admin th,table.admin td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+  table.admin th{background:var(--paper-2);color:var(--muted);font-size:11px;font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+  .kpi .v{font-family:'Instrument Serif';font-weight:400;font-size:28px;line-height:1;letter-spacing:-.01em}
+  .kpi .l{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+
+  .tiny{font-size:12px;color:var(--muted)}
+  .mono{font-family:'JetBrains Mono'}
+  .center{text-align:center}
+  .sp{height:10px}
+  .sp2{height:16px}
+  .serif{font-family:'Instrument Serif';font-weight:400;letter-spacing:-.01em}
+
+  /* sketchy SVG for hands loading */
+  .s-stroke{stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .s-skin{fill:#f3ddc2;stroke:var(--ink);stroke-width:1.4}
+  .s-skin-2{fill:#e8c69d;stroke:var(--ink);stroke-width:1.4}
+  .s-cuff{fill:#2a2d33;stroke:var(--ink);stroke-width:1.4}
+  .s-cuff-2{fill:#c7c9cf;stroke:var(--ink);stroke-width:1.4}
+  .s-tix{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+  .s-tix-hi{fill:var(--accent);stroke:var(--ink);stroke-width:1.4}
+
+  footer{
+    padding:24px 28px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono';font-size:11px;color:var(--muted);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor">
+  <svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4 L18 13 L11 15 L9 22 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- ═══════════ CHROME ═══════════ -->
+<div class="chrome">
+  <div class="chrome-row">
+    <div class="brand">Trans<em>Y</em></div>
+    <div class="chip mono" style="font-size:10px">WIREFRAMES · v0.2</div>
+    <div class="chip mono" style="font-size:10px">ELEGANT · STUBHUB-ISH</div>
+    <div class="chip mono" style="font-size:10px">ES / EN</div>
+    <div class="slug">Ticket resale · <b>12 pantallas</b> · <b>36 variaciones</b></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="intro"><span class="num">00</span>Sistema</button>
+    <button class="tab" data-tab="loading"><span class="num">01</span>Loading</button>
+    <button class="tab" data-tab="home"><span class="num">02</span>Home</button>
+    <button class="tab" data-tab="categories"><span class="num">03</span>Categorías</button>
+    <button class="tab" data-tab="detail"><span class="num">04</span>Detalle evento</button>
+    <button class="tab" data-tab="seats"><span class="num">05</span>Asientos</button>
+    <button class="tab" data-tab="checkout"><span class="num">06</span>Checkout</button>
+    <button class="tab" data-tab="profile"><span class="num">07</span>Perfil</button>
+    <button class="tab" data-tab="admin-dash"><span class="num">08</span>Admin · Dashboard</button>
+    <button class="tab" data-tab="admin-venues"><span class="num">09</span>Admin · Venues</button>
+    <button class="tab" data-tab="admin-event"><span class="num">10</span>Admin · Crear evento</button>
+    <button class="tab" data-tab="admin-sales"><span class="num">11</span>Admin · Ventas</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="fill"></i> acento (solo logo &amp; destacados)</span>
+    <span><i></i> contenedor</span>
+    <span><i class="hatch"></i> media placeholder</span>
+    <span style="float:right" class="mono">Pulsa <b>T</b> para tweaks</span>
+  </div>
+</div>
+
+<!-- ═══════════ 00 · SISTEMA ═══════════ -->
+<section class="section active" data-sec="intro">
+  <div class="section-header">
+    <h2 class="section-title">00 · Sistema</h2>
+    <p class="section-sub">Paleta minimal, tipografía editorial seria (Instrument Serif + Inter). El único elemento "juguetón" que sobrevive es el logotipo TransY con la Y en amarillo lima.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Tono</span><span>01 / 03</span></div>
+      <div class="wf-title">Editorial, limpio, confiable</div>
+      <div class="wf-body">
+        <p>Transty compite con StubHub en claridad y confianza. Blanco dominante, tipografía seria, acento lima reservado al logo y a momentos clave (highlight de precio, CTA secundario, selección en mapa).</p>
+        <div class="sp2"></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <span class="chip">minimal</span>
+          <span class="chip">editorial</span>
+          <span class="chip fill">confiable</span>
+          <span class="chip">rápido</span>
+        </div>
+        <div class="sp2"></div>
+        <div class="box soft">
+          <b>Voz:</b> clara, directa, sin cursilerías. Español por defecto, inglés como toggle.<br>
+          <b>No:</b> emojis, rotaciones, stickers, gradientes, sombras coloridas.
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Tipografía</span><span>02 / 03</span></div>
+      <div class="wf-title">Pareja tipográfica</div>
+      <div class="wf-body">
+        <div style="font-family:'Instrument Serif';font-weight:400;font-size:56px;line-height:1;letter-spacing:-.01em">Instrument Serif<br><span style="font-size:22px;color:var(--muted);font-style:italic">display · editorial</span></div>
+        <div class="sep"></div>
+        <div style="font-family:'Inter';font-size:20px;line-height:1.3">Inter — interfaz &amp; body.<br><span class="tiny">Legible, neutra, pares con Instrument.</span></div>
+        <div class="sep"></div>
+        <div style="font-family:'JetBrains Mono';font-size:13px">JetBrains Mono — metadata</div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">LOC · TIME · PRICE · CODE</div>
+        <div class="sep"></div>
+        <div style="font-family:'Caveat';font-weight:700;font-size:36px;line-height:1">Trans<span style="background:var(--accent);padding:0 4px;border:1.2px solid var(--ink)">Y</span></div>
+        <div class="tiny">solo para el logo. Nunca en interfaz.</div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Color</span><span>03 / 03</span></div>
+      <div class="wf-title">Paleta</div>
+      <div class="wf-body">
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <div class="col" style="align-items:center;gap:4px">
+            <div style="width:52px;height:52px;background:#ffffff;border:1px solid var(--line);border-radius:8px"></div>
+            <div class="tiny mono">paper</div>
+          </div>
+          <div class="col" style="align-items:center;gap:4px">
+            <div style="width:52px;height:52px;background:var(--paper-2);border:1px solid var(--line);border-radius:8px"></div>
+            <div class="tiny mono">paper-2</div>
+          </div>
+          <div class="col" style="align-items:center;gap:4px">
+            <div style="width:52px;height:52px;background:var(--ink);border-radius:8px"></div>
+            <div class="tiny mono">ink</div>
+          </div>
+          <div class="col" style="align-items:center;gap:4px">
+            <div style="width:52px;height:52px;background:var(--accent);border:1px solid var(--ink);border-radius:8px"></div>
+            <div class="tiny mono">lime (logo)</div>
+          </div>
+          <div class="col" style="align-items:center;gap:4px">
+            <div style="width:52px;height:52px;background:var(--red);border-radius:8px"></div>
+            <div class="tiny mono">alerta</div>
+          </div>
+        </div>
+        <div class="sp2"></div>
+        <div class="tiny">El lima <b>solo</b> se usa en el logo, highlight de selección (mapa, asiento, filtro activo) y CTAs de éxito. En el resto: blanco + negro.</div>
+        <div class="sp2"></div>
+        <svg viewBox="0 0 220 140" width="100%" height="140">
+          <!-- mini Y handoff illustration -->
+          <g transform="translate(30 30)">
+            <path class="s-cuff" d="M-12 50 l30 0 l0 22 l-30 0 z"/>
+            <path class="s-skin" d="M-6 28 q0 -8 10 -8 l18 0 q10 0 10 8 l0 28 l-38 0 z"/>
+            <path class="s-stroke" d="M-2 38 l-8 4 M-2 44 l-8 4"/>
+          </g>
+          <g transform="translate(160 30)">
+            <path class="s-cuff-2" d="M-6 50 l30 0 l0 22 l-30 0 z"/>
+            <path class="s-skin-2" d="M0 28 q0 -8 10 -8 l18 0 q10 0 10 8 l0 28 l-38 0 z"/>
+            <path class="s-stroke" d="M32 38 l8 4 M32 44 l8 4"/>
+          </g>
+          <!-- ticket between -->
+          <g transform="translate(88 30)">
+            <rect class="s-tix" x="0" y="0" width="44" height="22" rx="2"/>
+            <line x1="30" y1="0" x2="30" y2="22" stroke="#0f1115" stroke-dasharray="1.5 1.5"/>
+            <text x="4" y="14" font-family="JetBrains Mono" font-size="6">TRANSTY</text>
+            <text x="32" y="15" font-family="Caveat" font-weight="700" font-size="12">Y</text>
+          </g>
+        </svg>
+        <div class="center tiny mono" style="text-transform:uppercase;letter-spacing:.1em">ilustración: dos manos intercambian un ticket</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 01 · LOADING ═══════════ -->
+<section class="section" data-sec="loading">
+  <div class="section-header">
+    <h2 class="section-title">01 · Pantalla de carga</h2>
+    <p class="section-sub">Dos manos ilustradas — más figurativas, estilo line-art editorial — se encuentran al centro intercambiando un ticket. El gesto se lee claro. Al terminar, el ticket se expande y se convierte en el collage del home.</p>
+  </div>
+
+  <div class="variants">
+    <!-- VAR A · Storyboard -->
+    <div class="wf">
+      <div class="wf-tag"><span>Var A · storyboard</span><span>Frame breakdown</span></div>
+      <div class="wf-title">Entrega lateral</div>
+      <div class="wf-body">
+        <!-- Frame 1 -->
+        <div class="loading-stage">
+          <svg viewBox="0 0 320 240" width="100%" height="100%">
+            <!-- faint center guide -->
+            <line x1="160" y1="20" x2="160" y2="220" stroke="#e5e7eb" stroke-dasharray="2 3"/>
+            <!-- left hand & ticket -->
+            <g transform="translate(-10 100)">
+              <path class="s-cuff" d="M0 30 l42 0 l0 38 l-42 0 z"/>
+              <path class="s-skin" d="M12 -2 q0 -10 14 -10 l24 0 q14 0 14 10 l-2 42 q-1 10 -12 10 l-24 0 q-12 0 -14 -10 z"/>
+              <!-- fingers pinching -->
+              <path class="s-stroke" d="M62 20 q8 -2 10 -8 M62 28 q10 -1 14 -6 M62 36 q10 0 14 -4 M62 42 q8 2 10 0"/>
+              <!-- ticket held -->
+              <rect class="s-tix" x="60" y="18" width="70" height="26" rx="2"/>
+              <line x1="108" y1="18" x2="108" y2="44" stroke="#0f1115" stroke-dasharray="2 2"/>
+              <text x="66" y="34" font-family="JetBrains Mono" font-size="8">TRANSTY · GA</text>
+              <text x="112" y="36" font-family="Caveat" font-weight="700" font-size="14">Y</text>
+            </g>
+            <!-- right hand reaching -->
+            <g transform="translate(320 100)">
+              <path class="s-cuff-2" d="M-42 30 l42 0 l0 38 l-42 0 z"/>
+              <path class="s-skin-2" d="M-52 -2 q0 -10 -14 -10 l-24 0 q-14 0 -14 10 l2 42 q1 10 12 10 l24 0 q12 0 14 -10 z"/>
+              <path class="s-stroke" d="M-114 20 q-8 -2 -10 -8 M-114 28 q-10 -1 -14 -6 M-114 36 q-10 0 -14 -4"/>
+            </g>
+            <text x="160" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6b7280">FRAME 1 · 0.0s — A ofrece el ticket</text>
+          </svg>
+        </div>
+        <div class="loading-label">Mano izquierda extiende el ticket. Mano derecha entra por el lado opuesto.</div>
+
+        <!-- Frame 2 -->
+        <div class="loading-stage">
+          <svg viewBox="0 0 320 240" width="100%" height="100%">
+            <line x1="160" y1="20" x2="160" y2="220" stroke="#e5e7eb" stroke-dasharray="2 3"/>
+            <g transform="translate(30 105)">
+              <path class="s-cuff" d="M0 30 l42 0 l0 38 l-42 0 z"/>
+              <path class="s-skin" d="M12 -2 q0 -10 14 -10 l24 0 q14 0 14 10 l-2 42 q-1 10 -12 10 l-24 0 q-12 0 -14 -10 z"/>
+            </g>
+            <g transform="translate(250 105)">
+              <path class="s-cuff-2" d="M-42 30 l42 0 l0 38 l-42 0 z"/>
+              <path class="s-skin-2" d="M-52 -2 q0 -10 -14 -10 l-24 0 q-14 0 -14 10 l2 42 q1 10 12 10 l24 0 q12 0 14 -10 z"/>
+            </g>
+            <!-- ticket overlapped by both hands -->
+            <g transform="translate(125 115)">
+              <rect class="s-tix-hi" x="0" y="0" width="70" height="26" rx="2"/>
+              <line x1="48" y1="0" x2="48" y2="26" stroke="#0f1115" stroke-dasharray="2 2"/>
+              <text x="6" y="16" font-family="JetBrains Mono" font-size="8">TRANSTY</text>
+              <text x="52" y="18" font-family="Caveat" font-weight="700" font-size="14">Y</text>
+            </g>
+            <!-- fingers overlapping -->
+            <path class="s-stroke" d="M115 122 q-5 2 -10 0 M115 128 q-5 2 -12 2 M205 122 q5 2 10 0 M205 128 q5 2 12 2"/>
+            <text x="160" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6b7280">FRAME 2 · 1.2s — el ticket cambia de manos</text>
+          </svg>
+        </div>
+        <div class="loading-label">Contacto. El ticket se ilumina en lima por un instante.</div>
+
+        <!-- Frame 3 -->
+        <div class="loading-stage">
+          <svg viewBox="0 0 320 240" width="100%" height="100%">
+            <!-- ticket expanding -->
+            <rect x="30" y="40" width="260" height="130" fill="#ffffff" stroke="#0f1115" stroke-width="1.4" rx="4"/>
+            <line x1="210" y1="40" x2="210" y2="170" stroke="#0f1115" stroke-dasharray="3 3"/>
+            <text x="48" y="110" font-family="Instrument Serif" font-size="42" letter-spacing="-1">transty</text>
+            <text x="218" y="70" font-family="JetBrains Mono" font-size="9">ADMIT</text>
+            <text x="218" y="84" font-family="JetBrains Mono" font-size="9">ONE</text>
+            <rect x="218" y="95" width="52" height="52" fill="url(#qrp)" stroke="#0f1115" stroke-width="0.8"/>
+            <defs><pattern id="qrp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#0f1115"/></pattern></defs>
+            <text x="160" y="196" text-anchor="middle" font-family="Inter" font-size="10" fill="#6b7280">tickets que cambian de manos</text>
+            <text x="160" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6b7280">FRAME 3 · 2.0s — ticket a full-bleed → home</text>
+          </svg>
+        </div>
+        <div class="loading-label">El ticket crece hasta llenar la pantalla, luego se subdivide en tiles del home.</div>
+      </div>
+    </div>
+
+    <!-- VAR B · Close-up -->
+    <div class="wf">
+      <div class="wf-tag"><span>Var B · close-up</span><span>Alternativa</span></div>
+      <div class="wf-title">Primer plano del intercambio</div>
+      <div class="wf-body">
+        <div class="loading-stage">
+          <svg viewBox="0 0 320 240" width="100%" height="100%">
+            <!-- two realistic pinching hands close-up forming Y -->
+            <g transform="translate(60 130)">
+              <path class="s-cuff" d="M-40 60 l46 0 l0 30 l-46 0 z"/>
+              <path class="s-skin" d="M-8 -30 q0 -10 12 -10 l20 0 q12 0 12 10 l-2 80 q-1 12 -12 12 l-18 0 q-11 0 -12 -12 z"/>
+              <path class="s-stroke" d="M16 -20 q8 2 12 10 l0 14 q0 6 -6 6"/>
+              <path class="s-stroke" d="M22 -20 q6 4 10 12"/>
+              <path class="s-stroke" d="M16 20 l-10 6 M16 30 l-12 6 M16 40 l-10 6"/>
+            </g>
+            <g transform="translate(260 130)">
+              <path class="s-cuff-2" d="M-6 60 l46 0 l0 30 l-46 0 z"/>
+              <path class="s-skin-2" d="M-16 -30 q0 -10 -12 -10 l-20 0 q-12 0 -12 10 l2 80 q1 12 12 12 l18 0 q11 0 12 -12 z"/>
+              <path class="s-stroke" d="M-24 20 l10 6 M-24 30 l12 6 M-24 40 l10 6"/>
+            </g>
+            <!-- ticket held between fingers at top forming Y crotch -->
+            <g transform="translate(115 80)">
+              <rect class="s-tix" x="0" y="0" width="90" height="36" rx="3"/>
+              <line x1="66" y1="0" x2="66" y2="36" stroke="#0f1115" stroke-dasharray="2 2"/>
+              <text x="6" y="22" font-family="JetBrains Mono" font-size="10">TRANSTY</text>
+              <text x="72" y="26" font-family="Caveat" font-weight="700" font-size="20">Y</text>
+            </g>
+            <!-- Y guide overlay faint -->
+            <path d="M40 30 L155 100 L165 100 L280 30" stroke="#0f1115" stroke-width="0.6" stroke-dasharray="2 3" fill="none"/>
+            <path d="M160 100 L160 200" stroke="#0f1115" stroke-width="0.6" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <div class="loading-label">Las muñecas y antebrazos forman los brazos superiores de la Y. El ticket es el nudo central.</div>
+
+        <div class="box soft">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Timeline</div>
+          <div class="sp"></div>
+          <div class="row"><span class="mono tiny" style="width:54px">0.0–0.5s</span><span>las manos se acercan desde los bordes</span></div>
+          <div class="row"><span class="mono tiny" style="width:54px">0.5–1.4s</span><span>pellizcan el ticket al centro, forman la Y</span></div>
+          <div class="row"><span class="mono tiny" style="width:54px">1.4–2.2s</span><span>ticket se agranda, manos salen por arriba</span></div>
+          <div class="row"><span class="mono tiny" style="width:54px">2.2–3.0s</span><span>ticket se divide en tiles del home</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VAR C · Collage transition -->
+    <div class="wf">
+      <div class="wf-tag"><span>Var C · transición</span><span>Ticket → home</span></div>
+      <div class="wf-title">El ticket se convierte en el home</div>
+      <div class="wf-body">
+        <div class="loading-stage">
+          <svg viewBox="0 0 320 240" width="100%" height="100%">
+            <rect x="16" y="24" width="288" height="192" fill="#ffffff" stroke="#0f1115" stroke-width="1.2" rx="6"/>
+            <!-- subdividing into tiles -->
+            <g>
+              <rect x="24" y="32" width="88" height="56" fill="#fafafa" stroke="#e5e7eb"/>
+              <path d="M24 32 l88 56 M112 32 l-88 56" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+              <text x="68" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="8">CONCIERTOS</text>
+            </g>
+            <g>
+              <rect x="118" y="32" width="88" height="56" fill="#fafafa" stroke="#e5e7eb"/>
+              <path d="M118 32 l88 56 M206 32 l-88 56" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+              <text x="162" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="8">DEPORTES</text>
+            </g>
+            <g>
+              <rect x="212" y="32" width="84" height="56" fill="#fafafa" stroke="#e5e7eb"/>
+              <path d="M212 32 l84 56 M296 32 l-84 56" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+              <text x="254" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="8">AFTER HOURS</text>
+            </g>
+            <g>
+              <rect x="24" y="94" width="88" height="56" fill="#fafafa" stroke="#e5e7eb"/>
+              <path d="M24 94 l88 56 M112 94 l-88 56" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+              <text x="68" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="8">COMEDIA</text>
+            </g>
+            <g>
+              <rect x="118" y="94" width="88" height="56" fill="#e8ff3a" stroke="#0f1115" stroke-width="1.2"/>
+              <text x="162" y="120" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22">Trans</text>
+              <text x="162" y="140" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22">Y</text>
+            </g>
+            <g>
+              <rect x="212" y="94" width="84" height="56" fill="#fafafa" stroke="#e5e7eb"/>
+              <path d="M212 94 l84 56 M296 94 l-84 56" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+              <text x="254" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="8">TEATRO</text>
+            </g>
+            <g>
+              <rect x="24" y="156" width="272" height="52" fill="#0f1115"/>
+              <text x="160" y="184" text-anchor="middle" font-family="Instrument Serif" font-size="24" fill="#ffffff">Encuentra tu próxima noche</text>
+              <text x="160" y="200" text-anchor="middle" font-family="Inter" font-size="9" fill="#9ca3af">GRATUITOS · 27 eventos esta semana</text>
+            </g>
+          </svg>
+        </div>
+        <div class="loading-label">El ticket gigante se divide en 6 tiles, uno por categoría. El tile central es el logo.</div>
+
+        <div class="box" style="background:var(--paper-2)">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Transición → Home</div>
+          <div class="sp"></div>
+          Los tiles mantienen su posición al entrar al home (no hay re-layout abrupto). El logo del centro sube al nav con ease-out-cubic, 900ms. Los tiles restantes se convierten en los enlaces de categoría del nav principal.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- live preview -->
+  <div class="sp2"></div>
+  <div class="variants" style="grid-template-columns:1fr">
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Preview · animado</span><span>Loop · ~3s</span></div>
+      <div class="wf-title">Mini-prototipo en vivo</div>
+      <div class="wf-body" style="min-height:360px;background:var(--paper-2);padding:0">
+        <div id="liveLoad" style="position:relative;width:100%;height:420px">
+          <svg id="liveSVG" viewBox="0 0 800 420" width="100%" height="100%">
+            <!-- left arm with hand pinching ticket -->
+            <g id="leftArm">
+              <!-- sleeve -->
+              <path class="s-cuff" d="M-120 250 L140 250 L140 320 L-120 320 Z"/>
+              <!-- hand/palm -->
+              <path class="s-skin" d="M110 180 q0 -16 18 -16 l40 0 q18 0 18 16 l0 116 q0 16 -18 16 l-40 0 q-18 0 -18 -16 z"/>
+              <!-- thumb -->
+              <path class="s-skin" d="M186 212 q24 -10 40 4 q10 8 6 18 l-36 24 Z"/>
+              <!-- fingers pinching up -->
+              <path class="s-stroke" d="M164 160 q0 -40 10 -44 q12 -2 12 22 l-4 22"/>
+              <path class="s-stroke" d="M152 160 q0 -46 10 -52 q12 -2 12 24 l-4 28"/>
+              <path class="s-stroke" d="M140 160 q0 -40 8 -46 q12 -2 12 20"/>
+              <!-- ticket gripped -->
+              <g id="ticketL">
+                <rect class="s-tix" x="150" y="116" width="120" height="56" rx="3"/>
+                <line x1="228" y1="116" x2="228" y2="172" stroke="#0f1115" stroke-dasharray="3 3"/>
+                <text x="160" y="148" font-family="JetBrains Mono" font-size="12">TRANSTY</text>
+                <text x="232" y="152" font-family="Caveat" font-weight="700" font-size="26">Y</text>
+              </g>
+            </g>
+            <!-- right arm -->
+            <g id="rightArm">
+              <path class="s-cuff-2" d="M920 250 L660 250 L660 320 L920 320 Z"/>
+              <path class="s-skin-2" d="M690 180 q0 -16 -18 -16 l-40 0 q-18 0 -18 16 l0 116 q0 16 18 16 l40 0 q18 0 18 -16 z"/>
+              <path class="s-skin-2" d="M614 212 q-24 -10 -40 4 q-10 8 -6 18 l36 24 Z"/>
+              <path class="s-stroke" d="M636 160 q0 -40 -10 -44 q-12 -2 -12 22 l4 22"/>
+              <path class="s-stroke" d="M648 160 q0 -46 -10 -52 q-12 -2 -12 24 l4 28"/>
+              <path class="s-stroke" d="M660 160 q0 -40 -8 -46 q-12 -2 -12 20"/>
+            </g>
+            <!-- final expanding ticket -->
+            <g id="bigTicket" opacity="0">
+              <rect x="120" y="80" width="560" height="260" fill="#ffffff" stroke="#0f1115" stroke-width="2" rx="8"/>
+              <line x1="520" y1="80" x2="520" y2="340" stroke="#0f1115" stroke-dasharray="6 6"/>
+              <text x="160" y="200" font-family="Instrument Serif" font-size="68" letter-spacing="-2">trans</text>
+              <text x="160" y="270" font-family="Caveat" font-weight="700" font-size="80">Y</text>
+              <text x="160" y="310" font-family="Inter" font-size="14" fill="#6b7280">tickets que cambian de manos</text>
+              <text x="544" y="140" font-family="JetBrains Mono" font-size="16">ADMIT</text>
+              <text x="544" y="160" font-family="JetBrains Mono" font-size="16">ONE</text>
+              <rect x="544" y="180" width="120" height="120" fill="url(#qrp2)" stroke="#0f1115"/>
+              <defs><pattern id="qrp2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#0f1115"/></pattern></defs>
+            </g>
+          </svg>
+          <button id="replay" class="btn ghost" style="position:absolute;right:14px;bottom:14px;background:#fff">▷ replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 · HOME ═══════════ -->
+<section class="section" data-sec="home">
+  <div class="section-header">
+    <h2 class="section-title">02 · Home</h2>
+    <p class="section-sub">Tres estructuras. Todas: nav con 6 secciones, búsqueda prominente, evento destacado, carruseles por categoría.</p>
+  </div>
+
+  <div class="variants">
+    <!-- HOME A -->
+    <div class="wf">
+      <div class="wf-tag"><span>Home A</span><span>editorial hero</span></div>
+      <div class="wf-title">Hero tipográfico</div>
+      <div class="wf-body">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <div class="y-mark">Trans<em>Y</em></div>
+          <div class="row" style="gap:6px"><span class="chip ghost">ES / EN</span><span class="chip">Buscar</span><span class="chip fill">Entrar</span></div>
+        </div>
+        <div class="row" style="flex-wrap:wrap;gap:4px;margin-bottom:14px">
+          <span class="chip fill">Conciertos</span>
+          <span class="chip">Deportes</span>
+          <span class="chip">After Hours</span>
+          <span class="chip">Comedia</span>
+          <span class="chip">Teatro</span>
+          <span class="chip">Gratuitos</span>
+        </div>
+        <div class="serif" style="font-size:44px;line-height:1.04;letter-spacing:-.015em;margin:12px 0 8px">
+          Tickets que cambian<br>de manos, sin drama.
+        </div>
+        <div class="tiny" style="font-size:13px;color:var(--ink-2);max-width:340px">Reventa verificada entre fans. Precios claros, sin sorpresas al pagar.</div>
+        <div class="sp"></div>
+        <div class="row"><button class="btn solid">Buscar un evento</button><button class="btn ghost">Vender el mío</button></div>
+        <div class="sp2"></div>
+        <div class="grid" style="grid-template-columns:2fr 1fr 1fr;grid-template-rows:90px 90px;gap:6px">
+          <div class="ph" style="grid-row:span 2">Bad Bunny · Most Wanted</div>
+          <div class="ph">Lakers @ CDMX</div>
+          <div class="ph">Franco Escamilla</div>
+          <div class="ph">Teatro Metropólitan</div>
+          <div class="box accent center" style="padding:0;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif';font-size:18px">Gratis esta semana</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME B -->
+    <div class="wf">
+      <div class="wf-tag"><span>Home B</span><span>lista densa</span></div>
+      <div class="wf-title">Qué pasa hoy</div>
+      <div class="wf-body">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <div class="y-mark">Trans<em>Y</em></div>
+          <div class="row" style="gap:6px"><span class="chip">CDMX ▾</span><span class="chip fill">Entrar</span></div>
+        </div>
+        <div class="box" style="padding:14px">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Busca artista, equipo, lugar</div>
+          <div class="line" style="margin-top:6px;background:var(--ink);opacity:.2"></div>
+          <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
+            <span class="chip">Hoy</span><span class="chip">Fin de semana</span><span class="chip">Cerca de mí</span><span class="chip accent">&lt; $500</span>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Hoy · 14 eventos</div>
+        <div class="col" style="gap:6px;margin-top:8px">
+          <div class="box row" style="gap:10px">
+            <div class="ph" style="width:56px;height:56px;flex:0 0 56px">img</div>
+            <div style="flex:1">
+              <div class="serif" style="font-size:18px;line-height:1.1">Rosalía · Motomami</div>
+              <div class="tiny mono">20:00 · Foro Sol · 24 tickets</div>
+            </div>
+            <div><b>$1,250</b></div>
+          </div>
+          <div class="box row" style="gap:10px">
+            <div class="ph" style="width:56px;height:56px;flex:0 0 56px">img</div>
+            <div style="flex:1">
+              <div class="serif" style="font-size:18px;line-height:1.1">América vs Chivas</div>
+              <div class="tiny mono">17:00 · Estadio Azteca · 41 tickets</div>
+            </div>
+            <div><b>$890</b></div>
+          </div>
+          <div class="box row" style="gap:10px">
+            <div class="ph" style="width:56px;height:56px;flex:0 0 56px">img</div>
+            <div style="flex:1">
+              <div class="serif" style="font-size:18px;line-height:1.1">Open mic · La Bodeguita</div>
+              <div class="tiny mono">22:00 · Roma Nte · Gratis</div>
+            </div>
+            <div><span class="chip accent">Free</span></div>
+          </div>
+          <div class="box row" style="gap:10px;opacity:.65">
+            <div class="ph" style="width:56px;height:56px;flex:0 0 56px">img</div>
+            <div style="flex:1">
+              <div class="serif" style="font-size:18px;line-height:1.1">Franco Escamilla</div>
+              <div class="tiny mono">21:00 · Auditorio Nacional · 8 tickets</div>
+            </div>
+            <div><b>$1,800</b></div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="center tiny">Cargar 10 más</div>
+      </div>
+    </div>
+
+    <!-- HOME C -->
+    <div class="wf">
+      <div class="wf-tag"><span>Home C</span><span>grid de categorías</span></div>
+      <div class="wf-title">Explora por sección</div>
+      <div class="wf-body">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <div class="y-mark">Trans<em>Y</em></div>
+          <div class="row" style="gap:6px"><span class="chip">🔍</span><span class="chip fill">Entrar</span></div>
+        </div>
+        <div class="serif" style="font-size:22px;margin-bottom:4px">Elige tu noche</div>
+        <div class="tiny">142 eventos esta semana en CDMX</div>
+        <div class="sp"></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
+          <div class="box" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">Conciertos</div>
+            <div class="tiny mono">142 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+          <div class="box" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">Deportes</div>
+            <div class="tiny mono">88 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+          <div class="box" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">After Hours</div>
+            <div class="tiny mono">bares · 63 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+          <div class="box" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">Comedia</div>
+            <div class="tiny mono">31 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+          <div class="box" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">Teatro</div>
+            <div class="tiny mono">54 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+          <div class="box accent" style="padding:14px;min-height:90px;position:relative">
+            <div class="serif" style="font-size:22px;line-height:1">Gratuitos</div>
+            <div class="tiny mono">$0 · 27 eventos</div>
+            <div class="tiny" style="position:absolute;bottom:8px;right:10px">→</div>
+          </div>
+        </div>
+        <div class="sp2"></div>
+        <div class="box soft">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Promesa Transty</div>
+          <div>Sin fees sorpresa. Verifica tu asiento antes de pagar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 · CATEGORIES ═══════════ -->
+<section class="section" data-sec="categories">
+  <div class="section-header">
+    <h2 class="section-title">03 · Listado por categoría</h2>
+    <p class="section-sub">Pantalla que aparece al abrir cualquier sección. Filtros, layout de tarjetas y orden varían.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Cat A</span><span>grid + filtros</span></div>
+      <div class="wf-title">Masonry con sidebar</div>
+      <div class="wf-body">
+        <div class="row" style="gap:8px;margin-bottom:10px;align-items:center">
+          <div class="y-mark" style="font-size:20px">Trans<em>Y</em></div>
+          <span class="chip fill">Conciertos</span>
+          <div class="tiny" style="margin-left:auto">142 eventos</div>
+        </div>
+        <div class="grid" style="grid-template-columns:120px 1fr;gap:12px">
+          <div class="col" style="gap:4px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Filtros</div>
+            <div class="chip">Fecha</div>
+            <div class="chip">Precio</div>
+            <div class="chip">Ciudad</div>
+            <div class="chip">Género</div>
+            <div class="chip accent">Favoritos</div>
+            <div class="sep"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Orden</div>
+            <div class="chip">Precio ↑</div>
+            <div class="chip">Próximos</div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;grid-auto-rows:110px;gap:6px">
+            <div class="ph" style="grid-row:span 2">Bad Bunny</div>
+            <div class="ph">Rosalía</div>
+            <div class="ph">Tame Impala</div>
+            <div class="ph">Peso Pluma</div>
+            <div class="ph" style="grid-row:span 2">Festival Corona</div>
+            <div class="ph">Natanael</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Cat B</span><span>shelves</span></div>
+      <div class="wf-title">After Hours — stacked</div>
+      <div class="wf-body">
+        <div class="row" style="gap:8px;margin-bottom:10px">
+          <div class="y-mark" style="font-size:20px">Trans<em>Y</em></div>
+          <span class="chip fill">After Hours</span>
+          <div class="tiny" style="margin-left:auto">63 lugares</div>
+        </div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Esta noche</div>
+        <div class="marquee">
+          <div class="ph">Jazz @ Zinco</div><div class="ph">La Bodega</div><div class="ph">Maison Artemisa</div><div class="ph">Parker &amp; Lenox</div><div class="ph">Baltra</div>
+        </div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em;margin-top:6px">DJ sets</div>
+        <div class="marquee">
+          <div class="ph">Fonda San Miguel</div><div class="ph">Ghost Pepper</div><div class="ph">Hanky Panky</div><div class="ph">Xaman</div>
+        </div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Rooftops</div>
+        <div class="marquee">
+          <div class="ph">Terraza Cha</div><div class="ph">Balcón del Zócalo</div><div class="ph">Miralto</div>
+        </div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Late (después de 01:00)</div>
+        <div class="marquee">
+          <div class="ph">Patrick Miller</div><div class="ph">Bar Rocka</div><div class="ph">Club Social</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Cat C</span><span>mapa + lista</span></div>
+      <div class="wf-title">Mapa con pins</div>
+      <div class="wf-body">
+        <div class="row" style="gap:8px;margin-bottom:10px">
+          <div class="y-mark" style="font-size:20px">Trans<em>Y</em></div>
+          <span class="chip fill">Deportes</span>
+          <span class="chip">CDMX</span>
+        </div>
+        <div class="ph" style="height:180px;position:relative">
+          <span>Mapa · pins</span>
+          <div style="position:absolute;top:30%;left:40%;width:18px;height:18px;background:var(--accent);border:1px solid var(--ink);border-radius:50%"></div>
+          <div style="position:absolute;top:55%;left:60%;width:18px;height:18px;background:var(--red);border:1px solid var(--ink);border-radius:50%"></div>
+          <div style="position:absolute;top:70%;left:25%;width:18px;height:18px;background:#fff;border:1px solid var(--ink);border-radius:50%"></div>
+        </div>
+        <div class="sp"></div>
+        <div class="col" style="gap:6px">
+          <div class="box row" style="gap:8px">
+            <div class="chip accent">A</div>
+            <div style="flex:1"><b>América vs Chivas</b> <div class="tiny mono">Estadio Azteca · dom 17:00</div></div>
+            <div><b>$890</b></div>
+          </div>
+          <div class="box row" style="gap:8px">
+            <div class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">B</div>
+            <div style="flex:1"><b>Pumas vs Rayados</b> <div class="tiny mono">CU · sáb 19:00</div></div>
+            <div><b>$640</b></div>
+          </div>
+          <div class="box row" style="gap:8px">
+            <div class="chip">C</div>
+            <div style="flex:1"><b>NBA Mexico Game</b> <div class="tiny mono">Arena CDMX · vie</div></div>
+            <div><b>$2,400</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 · DETAIL ═══════════ -->
+<section class="section" data-sec="detail">
+  <div class="section-header">
+    <h2 class="section-title">04 · Detalle del evento</h2>
+    <p class="section-sub">Dónde va el mapa de asientos, cómo se muestra la lista de tickets por vendedor, y el CTA principal.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Detail A</span><span>hero arriba</span></div>
+      <div class="wf-title">Imagen + ficha</div>
+      <div class="wf-body">
+        <div class="ph" style="height:130px">Hero · artista</div>
+        <div class="sp"></div>
+        <div class="serif" style="font-size:26px;line-height:1.05">Bad Bunny · Most Wanted Tour</div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Sáb 14 Jun · 20:30 · Foro Sol · CDMX</div>
+        <div class="sp"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="chip">Reggaetón</span>
+          <span class="chip">All ages</span>
+          <span class="chip accent">Verified sellers</span>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Desde</div>
+        <div class="serif" style="font-size:32px;line-height:1">$1,250 <span style="font-family:'Inter';font-size:13px;color:var(--muted)">· 312 disponibles</span></div>
+        <div class="sp"></div>
+        <button class="btn solid block">Elegir asiento</button>
+        <div class="sp2"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Top sellers</div>
+        <div class="col" style="gap:4px;margin-top:4px">
+          <div class="box row" style="padding:8px 10px">
+            <span class="chip">A · Fila 8</span><span style="flex:1">Cancha</span><b>$1,350</b>
+          </div>
+          <div class="box row" style="padding:8px 10px">
+            <span class="chip">B · General</span><span style="flex:1">Gradas</span><b>$1,250</b>
+          </div>
+          <div class="box row" style="padding:8px 10px">
+            <span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">VIP</span><span style="flex:1">Palco</span><b>$4,800</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Detail B</span><span>split</span></div>
+      <div class="wf-title">Info + mapa</div>
+      <div class="wf-body">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+          <div class="col">
+            <div class="ph" style="height:90px">Hero</div>
+            <div class="serif" style="font-size:22px;line-height:1">Rosalía</div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Lun 3 Jul · Aud. Nac.</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap">
+              <span class="chip">Pop</span><span class="chip">En vivo</span>
+            </div>
+            <div class="tiny">Desde $980 · 88 tickets</div>
+            <button class="btn solid">Ver asientos</button>
+          </div>
+          <div class="col">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Mapa preview</div>
+            <div class="seatmap" style="padding:8px">
+              <div class="center tiny mono" style="border-bottom:1px dashed var(--line);padding-bottom:4px;letter-spacing:.1em">ESCENARIO</div>
+              <div class="center" style="margin-top:6px">
+                <div class="seat sel"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div>
+              </div>
+              <div class="center">
+                <div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat"></div><div class="seat sold"></div>
+              </div>
+              <div class="center">
+                <div class="seat"></div><div class="seat sel"></div><div class="seat sel"></div><div class="seat sel"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+              </div>
+            </div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Zonas</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap">
+              <span class="chip">Pista $2,400</span><span class="chip">Platea $1,600</span><span class="chip">Balcón $980</span>
+            </div>
+          </div>
+        </div>
+        <div class="sp2"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Detalles</div>
+        <div class="line"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Política de reembolso</div>
+        <div class="line"></div><div class="line mid"></div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Detail C</span><span>ticket-as-card</span></div>
+      <div class="wf-title">Página = ticket</div>
+      <div class="wf-body">
+        <div class="box" style="border:1.4px solid var(--ink);padding:0;border-radius:10px;position:relative;overflow:hidden">
+          <div style="background:var(--accent);padding:14px;border-bottom:1.4px dashed var(--ink);position:relative">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">TRANSTY · Ticket</div>
+            <div class="serif" style="font-size:22px;line-height:1.05;margin-top:2px">Franco Escamilla</div>
+            <div class="tiny">Stand-up · 21:00 · Auditorio Nacional</div>
+            <div style="position:absolute;right:-10px;top:50%;width:20px;height:20px;background:var(--paper-2);border:1.4px solid var(--ink);border-radius:50%"></div>
+            <div style="position:absolute;left:-10px;top:50%;width:20px;height:20px;background:var(--paper-2);border:1.4px solid var(--ink);border-radius:50%"></div>
+          </div>
+          <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <div><div class="tiny mono" style="text-transform:uppercase">Fecha</div><b>07 · Jun</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Puerta</div><b>20:00</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Duración</div><b>2h</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Zona</div><b>elige ↓</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Desde</div><b>$620</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Disp.</div><b>84</b></div>
+          </div>
+          <div style="padding:12px;border-top:1.4px dashed var(--ink);background:#fff">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Zonas</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px">
+              <span class="chip accent">Platea A · $1,200</span>
+              <span class="chip">Platea B · $900</span>
+              <span class="chip">Balcón · $620</span>
+            </div>
+            <div class="sp"></div>
+            <button class="btn solid block">Llevarme este ticket</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 · SEATS ═══════════ -->
+<section class="section" data-sec="seats">
+  <div class="section-header">
+    <h2 class="section-title">05 · Selección de asientos</h2>
+    <p class="section-sub">Pieza central. Distintos tipos de venue → distintos layouts.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Seats A</span><span>estadio</span></div>
+      <div class="wf-title">Vista 360°</div>
+      <div class="wf-body">
+        <svg viewBox="0 0 300 260" width="100%" height="220">
+          <ellipse cx="150" cy="140" rx="130" ry="90" fill="#fff" stroke="#0f1115" stroke-width="1.2"/>
+          <ellipse cx="150" cy="140" rx="70" ry="38" fill="#fafafa" stroke="#0f1115" stroke-width="1"/>
+          <text x="150" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="10">CANCHA</text>
+          <path d="M20 140 L80 115 A70 38 0 0 0 80 165 Z" fill="#e8ff3a" stroke="#0f1115"/>
+          <text x="45" y="144" font-family="Inter" font-weight="600" font-size="14">A</text>
+          <path d="M280 140 L220 115 A70 38 0 0 1 220 165 Z" fill="#fff" stroke="#0f1115"/>
+          <text x="255" y="144" font-family="Inter" font-weight="600" font-size="14">B</text>
+          <path d="M150 50 L95 110 A70 38 0 0 1 205 110 Z" fill="#fff" stroke="#0f1115"/>
+          <text x="150" y="85" font-family="Inter" font-weight="600" font-size="14" text-anchor="middle">N</text>
+          <path d="M150 230 L95 170 A70 38 0 0 0 205 170 Z" fill="#fff" stroke="#0f1115"/>
+          <text x="150" y="210" font-family="Inter" font-weight="600" font-size="14" text-anchor="middle">S</text>
+          <circle cx="40" cy="60" r="10" fill="#fff" stroke="#0f1115"/><text x="40" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="8">1</text>
+          <circle cx="260" cy="60" r="10" fill="#fff" stroke="#0f1115"/><text x="260" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="8">2</text>
+          <circle cx="40" cy="220" r="10" fill="#fff" stroke="#0f1115"/><text x="40" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="8">3</text>
+          <circle cx="260" cy="220" r="10" fill="#fff" stroke="#0f1115"/><text x="260" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="8">4</text>
+        </svg>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Seleccionaste · Zona A</div>
+        <div class="row" style="gap:6px">
+          <span class="chip accent">$890</span><span class="chip">42 disponibles</span><span class="chip">Fila 1–24</span>
+        </div>
+        <div class="sp"></div>
+        <div class="box" style="padding:8px">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Fila 8</div>
+          <div style="text-align:center;margin-top:4px">
+            <div class="seat sold"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat sel"></div><div class="seat sel"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div>
+          </div>
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Fila 9</div>
+          <div style="text-align:center;margin-top:4px">
+            <div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat"></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;justify-content:space-between">
+          <div class="tiny">2 seleccionados · <b>$1,780</b></div>
+          <button class="btn solid">Ir a pagar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Seats B</span><span>teatro</span></div>
+      <div class="wf-title">Platea + balcón</div>
+      <div class="wf-body">
+        <div class="center tiny mono" style="border-bottom:1px dashed var(--line);padding-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Escenario</div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Platea</div>
+        <div class="box" style="padding:6px 4px">
+          <div class="col" style="gap:2px">
+            <div class="center"><span class="tiny mono" style="margin-right:4px">A</span>
+              <div class="seat"></div><div class="seat sold"></div><div class="seat sel"></div><div class="seat sel"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div>
+            </div>
+            <div class="center"><span class="tiny mono" style="margin-right:4px">B</span>
+              <div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+            </div>
+            <div class="center"><span class="tiny mono" style="margin-right:4px">C</span>
+              <div class="seat sold"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+            </div>
+            <div class="center"><span class="tiny mono" style="margin-right:4px">D</span>
+              <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Balcón</div>
+        <div class="box" style="padding:6px 4px">
+          <div class="col" style="gap:2px">
+            <div class="center">
+              <div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat sold"></div><div class="seat"></div><div class="seat"></div>
+            </div>
+            <div class="center">
+              <div class="seat sold"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div class="row tiny" style="gap:8px">
+            <span><span class="seat"></span> Libre</span>
+            <span><span class="seat sold"></span> Vendido</span>
+            <span><span class="seat sel"></span> Elegido</span>
+            <span><span class="seat vip"></span> VIP</span>
+          </div>
+          <button class="btn solid">Continuar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Seats C</span><span>club / festival</span></div>
+      <div class="wf-title">General + VIP + mesa</div>
+      <div class="wf-body">
+        <div class="box" style="padding:10px">
+          <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">La Bodeguita del Medio · Plan</div>
+          <svg viewBox="0 0 260 180" width="100%" height="180">
+            <rect x="4" y="4" width="252" height="172" fill="#fff" stroke="#0f1115" stroke-width="1.2"/>
+            <rect x="80" y="4" width="100" height="30" fill="#0f1115"/>
+            <text x="130" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#e8ff3a">ESCENARIO</text>
+            <rect x="4" y="140" width="252" height="20" fill="#fafafa" stroke="#0f1115"/>
+            <text x="130" y="154" text-anchor="middle" font-family="JetBrains Mono" font-size="10">BARRA</text>
+            <rect x="10" y="40" width="110" height="90" fill="#e8ff3a" stroke="#0f1115"/>
+            <text x="65" y="88" text-anchor="middle" font-family="Inter" font-weight="600" font-size="16">GENERAL</text>
+            <text x="65" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="10">$380 · 120 disp</text>
+            <rect x="130" y="40" width="50" height="90" fill="#e0483e" stroke="#0f1115"/>
+            <text x="155" y="88" text-anchor="middle" font-family="Inter" font-weight="600" font-size="14" fill="#fff">VIP</text>
+            <text x="155" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#fff">$1,100</text>
+            <rect x="190" y="40" width="60" height="90" fill="#fff" stroke="#0f1115" stroke-dasharray="3 3"/>
+            <text x="220" y="82" text-anchor="middle" font-family="Inter" font-weight="600" font-size="14">MESA</text>
+            <text x="220" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9">$2,400/4p</text>
+            <text x="220" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6b7280">8 mesas</text>
+          </svg>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Cantidad</div>
+        <div class="row" style="gap:6px">
+          <button class="btn ghost">−</button><span class="chip">2</span><button class="btn ghost">+</button>
+          <div style="margin-left:auto"><b>$760</b></div>
+        </div>
+        <div class="sp"></div>
+        <button class="btn solid block">Reservar 2 en General</button>
+        <div class="sp"></div>
+        <div class="box soft">
+          <div class="tiny">Timer de 10 min al reservar. Se libera si no pagas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 · CHECKOUT ═══════════ -->
+<section class="section" data-sec="checkout">
+  <div class="section-header">
+    <h2 class="section-title">06 · Checkout</h2>
+    <p class="section-sub">Pago con resumen claro y fees transparentes.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Check A</span><span>single page</span></div>
+      <div class="wf-title">Una sola columna</div>
+      <div class="wf-body">
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Paso 1/1 · Revisa &amp; paga</div>
+        <div class="sp"></div>
+        <div class="box" style="padding:12px">
+          <div class="serif" style="font-size:20px">Bad Bunny · 2 tickets</div>
+          <div class="tiny mono">Fila 8 · A-12, A-13 · $2,700</div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Tus datos</div>
+        <div class="box" style="padding:8px 10px;margin-top:4px">Nombre completo<div class="line thin"></div></div>
+        <div class="box" style="padding:8px 10px;margin-top:4px">Email<div class="line thin"></div></div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Método de pago</div>
+        <div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px">
+          <span class="chip fill">Tarjeta</span><span class="chip">OXXO</span><span class="chip">Apple Pay</span><span class="chip">PayPal</span>
+        </div>
+        <div class="box" style="padding:8px 10px;margin-top:6px">Número de tarjeta<div class="line thin"></div></div>
+        <div class="row" style="gap:6px;margin-top:4px">
+          <div class="box" style="flex:1;padding:8px 10px">MM/AA<div class="line thin"></div></div>
+          <div class="box" style="flex:1;padding:8px 10px">CVV<div class="line thin"></div></div>
+        </div>
+        <div class="sp"></div>
+        <div class="box soft" style="padding:12px">
+          <div class="row" style="justify-content:space-between"><span>Tickets</span><b>$2,700</b></div>
+          <div class="row" style="justify-content:space-between"><span class="tiny">Fee Transty (5%)</span><span>$135</span></div>
+          <div class="line"></div>
+          <div class="row" style="justify-content:space-between"><b>Total</b><b>$2,835</b></div>
+        </div>
+        <div class="sp"></div>
+        <button class="btn solid block">Pagar $2,835</button>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Check B</span><span>wizard 3 pasos</span></div>
+      <div class="wf-title">Pasos numerados</div>
+      <div class="wf-body">
+        <div class="row" style="gap:4px">
+          <span class="chip">1 · Tickets ✓</span><span class="chip fill">2 · Pago</span><span class="chip">3 · Entrega</span>
+        </div>
+        <div class="sp"></div>
+        <div class="serif" style="font-size:26px">¿Cómo pagas?</div>
+        <div class="sp"></div>
+        <div class="col" style="gap:6px">
+          <div class="box row" style="padding:12px;gap:10px">
+            <div class="chip fill">●</div>
+            <div style="flex:1">
+              <b>Tarjeta</b>
+              <div class="tiny mono">•••• 4242 · Visa</div>
+            </div>
+            <span class="chip">Cambiar</span>
+          </div>
+          <div class="box row" style="padding:12px;gap:10px">
+            <div class="chip">○</div>
+            <div style="flex:1"><b>OXXO</b><div class="tiny">Paga en tienda, te damos 24h</div></div>
+          </div>
+          <div class="box row" style="padding:12px;gap:10px">
+            <div class="chip">○</div>
+            <div style="flex:1"><b>Apple Pay</b></div>
+          </div>
+          <div class="box row" style="padding:12px;gap:10px">
+            <div class="chip">○</div>
+            <div style="flex:1"><b>Transferencia SPEI</b></div>
+          </div>
+        </div>
+        <div class="sp2"></div>
+        <div class="row" style="justify-content:space-between">
+          <button class="btn ghost">← Volver</button>
+          <button class="btn solid">Siguiente</button>
+        </div>
+        <div class="sp"></div>
+        <div class="box soft" style="padding:8px 10px">
+          <b>$2,835</b> · 2 tickets · fees incluidos
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Check C</span><span>confirmación</span></div>
+      <div class="wf-title">Success + ticket digital</div>
+      <div class="wf-body">
+        <div class="center">
+          <div class="serif" style="font-size:32px;line-height:1">Listo</div>
+          <div class="tiny">Los tickets están en tu mail y en <b>Mis tickets</b></div>
+        </div>
+        <div class="sp"></div>
+        <div class="box" style="border:1.4px solid var(--ink);padding:0;border-radius:10px;position:relative;overflow:hidden">
+          <div style="background:var(--accent);padding:12px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">TRANSTY · A-12</div>
+            <div class="serif" style="font-size:22px;line-height:1">Bad Bunny</div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">14 Jun · 20:30 · Foro Sol</div>
+          </div>
+          <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div><div class="tiny mono" style="text-transform:uppercase">Fila</div><b>8</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Asiento</div><b>12</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Zona</div><b>A</b></div>
+            <div><div class="tiny mono" style="text-transform:uppercase">Puerta</div><b>4</b></div>
+          </div>
+          <div style="padding:12px;border-top:1.4px dashed var(--ink);background:#fff;text-align:center">
+            <div class="ph" style="height:70px;width:70px;margin:0 auto">QR</div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Escanea en la entrada</div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button class="btn ghost">Agendar</button>
+          <button class="btn ghost">Compartir</button>
+          <button class="btn accent">Add to Wallet</button>
+        </div>
+        <div class="sp2"></div>
+        <div class="tiny">¿Cambio de planes? <b>Revéndelo en Transty</b> — 1 tap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 · PROFILE ═══════════ -->
+<section class="section" data-sec="profile">
+  <div class="section-header">
+    <h2 class="section-title">07 · Perfil · Mis tickets</h2>
+    <p class="section-sub">Tickets activos, historial, modo revendedor.</p>
+  </div>
+
+  <div class="variants">
+    <div class="wf">
+      <div class="wf-tag"><span>Profile A</span><span>wallet</span></div>
+      <div class="wf-title">Tickets apilados</div>
+      <div class="wf-body">
+        <div class="row" style="gap:10px;margin-bottom:8px">
+          <div class="ph" style="width:48px;height:48px;border-radius:50%">A</div>
+          <div style="flex:1">
+            <div class="serif" style="font-size:20px;line-height:1">Hola, Ana</div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Member desde 2025 · 14 eventos</div>
+          </div>
+        </div>
+        <div class="row" style="gap:4px">
+          <span class="chip fill">Próximos</span><span class="chip">Pasados</span><span class="chip">Revendiendo</span>
+        </div>
+        <div class="sp"></div>
+        <div style="position:relative;height:190px">
+          <div class="box" style="position:absolute;top:0;left:0;right:0;padding:12px;background:var(--accent);border:1.4px solid var(--ink)">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">SÁB 14 JUN · FORO SOL</div>
+            <div class="serif" style="font-size:20px;line-height:1">Bad Bunny · A-12</div>
+            <div class="row" style="gap:4px;margin-top:4px"><span class="chip">QR</span><span class="chip">Revender</span></div>
+          </div>
+          <div class="box" style="position:absolute;top:58px;left:6px;right:6px;padding:12px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">LUN 3 JUL · AUD. NAC.</div>
+            <div class="serif" style="font-size:20px;line-height:1">Rosalía · C-7</div>
+          </div>
+          <div class="box" style="position:absolute;top:116px;left:12px;right:12px;padding:12px;opacity:.7">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">VIE 12 JUL · AZTECA</div>
+            <div class="serif" style="font-size:20px;line-height:1">América vs Chivas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Profile B</span><span>timeline</span></div>
+      <div class="wf-title">Calendario vertical</div>
+      <div class="wf-body">
+        <div class="serif" style="font-size:22px">Tu calendario</div>
+        <div class="tiny">3 eventos próximos</div>
+        <div class="sp"></div>
+        <div style="position:relative;padding-left:40px">
+          <div style="position:absolute;left:18px;top:0;bottom:0;width:1px;background:var(--line)"></div>
+          <div style="position:relative;margin-bottom:18px">
+            <div style="position:absolute;left:-30px;top:4px;width:14px;height:14px;background:var(--accent);border:1.2px solid var(--ink);border-radius:50%"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">SÁB 14 JUN · 20:30</div>
+            <div class="serif" style="font-size:20px;line-height:1">Bad Bunny</div>
+            <div class="tiny">Foro Sol · A-12, A-13</div>
+          </div>
+          <div style="position:relative;margin-bottom:18px">
+            <div style="position:absolute;left:-30px;top:4px;width:14px;height:14px;background:#fff;border:1.2px solid var(--ink);border-radius:50%"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">LUN 3 JUL · 21:00</div>
+            <div class="serif" style="font-size:20px;line-height:1">Rosalía</div>
+            <div class="tiny">Auditorio Nacional · C-7</div>
+          </div>
+          <div style="position:relative;margin-bottom:18px">
+            <div style="position:absolute;left:-30px;top:4px;width:14px;height:14px;background:#fff;border:1.2px solid var(--ink);border-radius:50%"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">VIE 12 JUL · 17:00</div>
+            <div class="serif" style="font-size:20px;line-height:1">América vs Chivas</div>
+            <div class="tiny">Estadio Azteca · Zona B</div>
+          </div>
+          <div style="position:relative;opacity:.55">
+            <div style="position:absolute;left:-30px;top:4px;width:14px;height:14px;background:#fff;border:1.2px dashed var(--ink);border-radius:50%"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">Pasado · 2 MAY</div>
+            <div class="serif" style="font-size:20px;line-height:1">Franco Escamilla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Profile C</span><span>modo vendedor</span></div>
+      <div class="wf-title">Dashboard revendedor</div>
+      <div class="wf-body">
+        <div class="row" style="gap:6px"><span class="chip">Comprador</span><span class="chip fill">Vendedor</span></div>
+        <div class="sp"></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <div class="kpi"><div class="l">Listados</div><div class="v">4</div></div>
+          <div class="kpi"><div class="l">Vendidos</div><div class="v">12</div></div>
+          <div class="kpi"><div class="l">$ ganado</div><div class="v">$14k</div></div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Tus listados</div>
+        <div class="col" style="gap:4px">
+          <div class="box row" style="padding:8px 10px;gap:6px">
+            <div style="flex:1"><b>Bad Bunny · A-14</b><div class="tiny mono">42 vistas · 3 ofertas</div></div>
+            <span class="chip accent">$1,400</span>
+            <span class="chip">Editar</span>
+          </div>
+          <div class="box row" style="padding:8px 10px;gap:6px">
+            <div style="flex:1"><b>Rosalía · B-3</b><div class="tiny mono">8 vistas</div></div>
+            <span class="chip">$980</span>
+            <span class="chip">Editar</span>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <button class="btn solid block">+ Nuevo listado</button>
+        <div class="sp"></div>
+        <div class="box soft" style="padding:8px 10px">
+          <div class="tiny">Sugerencia: baja Rosalía $100 → +3× más vistas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 · ADMIN DASH ═══════════ -->
+<section class="section" data-sec="admin-dash">
+  <div class="section-header">
+    <h2 class="section-title">08 · Admin · Dashboard</h2>
+    <p class="section-sub">Utilitario, alta densidad, consistente con la paleta.</p>
+  </div>
+
+  <div class="variants dense">
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Admin dash A</span><span>overview</span></div>
+      <div class="wf-title">Vista general</div>
+      <div class="wf-body">
+        <div class="row" style="gap:8px">
+          <div class="y-mark" style="font-size:18px">Trans<em>Y</em></div>
+          <span class="tiny mono">/ admin</span>
+          <div style="margin-left:auto" class="row"><span class="chip">Hoy</span><span class="chip fill">7d</span><span class="chip">30d</span></div>
+        </div>
+        <div class="sp"></div>
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">
+          <div class="kpi"><div class="l">GMV 7d</div><div class="v">$428k</div><div class="tiny">+12% vs prev</div></div>
+          <div class="kpi"><div class="l">Tickets</div><div class="v">1,284</div><div class="tiny">+8%</div></div>
+          <div class="kpi"><div class="l">Eventos</div><div class="v">147</div><div class="tiny">42 activos</div></div>
+          <div class="kpi"><div class="l">Avg fee</div><div class="v">4.8%</div></div>
+        </div>
+        <div class="sp"></div>
+        <div class="grid" style="grid-template-columns:2fr 1fr;gap:10px">
+          <div class="box" style="padding:12px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Ventas por día · 7d</div>
+            <svg viewBox="0 0 400 120" width="100%" height="120">
+              <polyline fill="none" stroke="#0f1115" stroke-width="1.4" points="10,90 60,70 110,80 160,50 210,60 260,30 310,40 360,20"/>
+              <line x1="10" y1="110" x2="360" y2="110" stroke="#e5e7eb"/>
+            </svg>
+          </div>
+          <div class="box" style="padding:12px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Top categorías</div>
+            <div class="col" style="gap:6px;margin-top:6px">
+              <div><div class="tiny">Conciertos 48%</div><div class="line" style="background:var(--accent);height:8px;width:48%"></div></div>
+              <div><div class="tiny">Deportes 22%</div><div class="line" style="background:var(--ink);height:8px;width:22%"></div></div>
+              <div><div class="tiny">After Hours 14%</div><div class="line" style="background:var(--ink);height:8px;width:14%"></div></div>
+              <div><div class="tiny">Comedia 9%</div><div class="line" style="background:var(--ink);height:8px;width:9%"></div></div>
+              <div><div class="tiny">Teatro 7%</div><div class="line" style="background:var(--ink);height:8px;width:7%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Alertas</div>
+        <div class="col" style="gap:4px">
+          <div class="box row" style="padding:8px 10px"><b>3</b><span>eventos con precio fuera de rango</span><span class="chip" style="margin-left:auto">Revisar</span></div>
+          <div class="box row" style="padding:8px 10px;border-color:var(--red)"><b style="color:var(--red)">1</b><span>chargeback abierto · Estadio Azteca</span><span class="chip" style="margin-left:auto">Ver</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Admin dash B</span><span>sidebar + tabla</span></div>
+      <div class="wf-title">Eventos activos</div>
+      <div class="wf-body">
+        <div class="grid" style="grid-template-columns:110px 1fr;gap:10px">
+          <div class="col" style="gap:2px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Admin</div>
+            <div class="chip fill">Dashboard</div>
+            <div class="chip">Venues</div>
+            <div class="chip">Eventos</div>
+            <div class="chip">Ventas</div>
+            <div class="chip">Usuarios</div>
+            <div class="chip">Ajustes</div>
+          </div>
+          <div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Eventos activos · 42</div>
+            <table class="admin">
+              <tr><th>Evento</th><th>Venue</th><th>Fecha</th><th>Vendidos</th><th>GMV</th></tr>
+              <tr><td>Bad Bunny</td><td>Foro Sol</td><td>14 jun</td><td>312/5k</td><td>$421k</td></tr>
+              <tr><td>Rosalía</td><td>Aud. Nac.</td><td>3 jul</td><td>88/2k</td><td>$84k</td></tr>
+              <tr><td>Amé-Chivas</td><td>Azteca</td><td>12 jul</td><td>41/10k</td><td>$36k</td></tr>
+              <tr><td>Escamilla</td><td>Aud. Nac.</td><td>7 jun</td><td>8/1.2k</td><td>$14k</td></tr>
+              <tr><td>Open Mic</td><td>Bodeguita</td><td>hoy</td><td>60/60</td><td>Free</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 · ADMIN VENUES ═══════════ -->
+<section class="section" data-sec="admin-venues">
+  <div class="section-header">
+    <h2 class="section-title">09 · Admin · Venues</h2>
+    <p class="section-sub">Crear, editar y configurar venues con su mapa de zonas.</p>
+  </div>
+
+  <div class="variants dense">
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Venues · lista</span><span>CRUD</span></div>
+      <div class="wf-title">Todos los venues</div>
+      <div class="wf-body">
+        <div class="row" style="gap:8px;margin-bottom:10px">
+          <div class="box" style="flex:1;padding:8px 10px">Buscar venue…<div class="line thin"></div></div>
+          <span class="chip">Tipo ▾</span>
+          <span class="chip">Ciudad ▾</span>
+          <button class="btn solid">+ Nuevo venue</button>
+        </div>
+        <table class="admin">
+          <tr><th>Nombre</th><th>Tipo</th><th>Capacidad</th><th>Ciudad</th><th>Eventos</th><th></th></tr>
+          <tr><td><b>Foro Sol</b></td><td>Estadio</td><td>65,000</td><td>CDMX</td><td>12 activos</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Auditorio Nacional</b></td><td>Auditorio</td><td>9,683</td><td>CDMX</td><td>8</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Estadio Azteca</b></td><td>Estadio</td><td>87,523</td><td>CDMX</td><td>6</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Arena CDMX</b></td><td>Arena</td><td>22,000</td><td>CDMX</td><td>4</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Teatro Metropólitan</b></td><td>Teatro</td><td>3,165</td><td>CDMX</td><td>9</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>La Bodeguita del Medio</b></td><td>Club/bar</td><td>180 + VIP</td><td>CDMX</td><td>14</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Parker &amp; Lenox</b></td><td>Club/bar</td><td>220</td><td>CDMX</td><td>6</td><td><span class="chip">Editar mapa</span></td></tr>
+          <tr><td><b>Festival Corona Capital</b></td><td>Festival</td><td>80,000</td><td>CDMX</td><td>1</td><td><span class="chip">Editar mapa</span></td></tr>
+        </table>
+        <div class="sp"></div>
+        <div class="tiny">Mostrando 8 de 42 · <b>Cargar más</b></div>
+      </div>
+    </div>
+
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Venues · editor de mapa</span><span>canvas</span></div>
+      <div class="wf-title">Foro Sol · zonas</div>
+      <div class="wf-body">
+        <div class="grid" style="grid-template-columns:160px 1fr 180px;gap:10px">
+          <div class="col" style="gap:4px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Herramientas</div>
+            <div class="chip fill">▭ Zona rect</div>
+            <div class="chip">◯ Zona curva</div>
+            <div class="chip">◐ Sector</div>
+            <div class="chip">Palco</div>
+            <div class="chip">General</div>
+            <div class="sep"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Plantillas</div>
+            <div class="chip">Estadio 360°</div>
+            <div class="chip">Teatro</div>
+            <div class="chip">Club</div>
+            <div class="chip">Festival</div>
+            <div class="sep"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Capas</div>
+            <div class="chip">✓ Zonas</div>
+            <div class="chip">✓ Asientos</div>
+            <div class="chip">Escenario</div>
+          </div>
+          <div class="box" style="padding:6px;position:relative">
+            <svg viewBox="0 0 400 280" width="100%" height="280">
+              <rect x="2" y="2" width="396" height="276" fill="#fff" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+              <ellipse cx="200" cy="140" rx="170" ry="110" fill="none" stroke="#0f1115" stroke-width="1.4"/>
+              <ellipse cx="200" cy="140" rx="80" ry="45" fill="#fafafa" stroke="#0f1115"/>
+              <text x="200" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="10">CANCHA</text>
+              <path d="M30 140 L115 115 A80 45 0 0 0 115 165 Z" fill="#e8ff3a" stroke="#0f1115"/>
+              <text x="70" y="144" font-family="Inter" font-weight="600" font-size="16">A</text>
+              <path d="M370 140 L285 115 A80 45 0 0 1 285 165 Z" fill="#fff" stroke="#0f1115"/>
+              <text x="335" y="144" font-family="Inter" font-weight="600" font-size="16">B</text>
+              <path d="M200 30 L135 110 A80 45 0 0 1 265 110 Z" fill="#fff" stroke="#0f1115"/>
+              <text x="200" y="72" font-family="Inter" font-weight="600" font-size="16" text-anchor="middle">N</text>
+              <path d="M200 250 L135 170 A80 45 0 0 0 265 170 Z" fill="#fff" stroke="#0f1115"/>
+              <text x="200" y="222" font-family="Inter" font-weight="600" font-size="16" text-anchor="middle">S</text>
+              <rect x="30" y="110" width="6" height="6" fill="#fff" stroke="#0f1115"/>
+              <rect x="115" y="110" width="6" height="6" fill="#fff" stroke="#0f1115"/>
+              <rect x="115" y="165" width="6" height="6" fill="#fff" stroke="#0f1115"/>
+              <rect x="30" y="165" width="6" height="6" fill="#fff" stroke="#0f1115"/>
+            </svg>
+            <div style="position:absolute;bottom:8px;left:8px" class="tiny mono">Zoom 100% · ctrl+scroll</div>
+            <div style="position:absolute;bottom:8px;right:8px"><button class="btn accent">Guardar mapa</button></div>
+          </div>
+          <div class="col" style="gap:6px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Zona seleccionada</div>
+            <div class="box" style="padding:10px">
+              <div class="tiny mono" style="text-transform:uppercase">Nombre</div>
+              <b>Zona A (Norte)</b>
+              <div class="line"></div>
+              <div class="tiny mono" style="text-transform:uppercase">Tipo</div>
+              <div class="row" style="gap:4px"><span class="chip fill">Filas</span><span class="chip">General</span></div>
+              <div class="line"></div>
+              <div class="tiny mono" style="text-transform:uppercase">Filas</div>
+              <div class="row"><span class="chip">1–24</span></div>
+              <div class="tiny mono" style="text-transform:uppercase">Asientos/fila</div>
+              <div class="row"><span class="chip">42</span></div>
+              <div class="line"></div>
+              <div class="tiny mono" style="text-transform:uppercase">Color</div>
+              <div class="row" style="gap:4px">
+                <span class="swatch active" style="background:#e8ff3a"></span>
+                <span class="swatch" style="background:#e0483e"></span>
+                <span class="swatch" style="background:#1f4bd8"></span>
+                <span class="swatch" style="background:#0f1115"></span>
+              </div>
+            </div>
+            <button class="btn ghost">Clonar a B, N, S</button>
+            <button class="btn ghost">Eliminar zona</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 10 · ADMIN CREATE EVENT ═══════════ -->
+<section class="section" data-sec="admin-event">
+  <div class="section-header">
+    <h2 class="section-title">10 · Admin · Crear evento</h2>
+    <p class="section-sub">Flujo tipo StubHub: básicos → venue &amp; mapa → precios → publicar.</p>
+  </div>
+
+  <div class="variants dense">
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Create · paso 1/4</span><span>básicos</span></div>
+      <div class="wf-title">Datos del evento</div>
+      <div class="wf-body">
+        <div class="row" style="gap:4px;margin-bottom:14px">
+          <span class="chip fill">1 · Básicos</span>
+          <span class="chip">2 · Venue &amp; mapa</span>
+          <span class="chip">3 · Precios</span>
+          <span class="chip">4 · Publicar</span>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="col">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Título</div>
+            <div class="box" style="padding:8px 10px"><b>Bad Bunny · Most Wanted Tour</b></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Categoría</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap">
+              <span class="chip fill">Conciertos</span><span class="chip">Deportes</span><span class="chip">After Hours</span><span class="chip">Comedia</span><span class="chip">Teatro</span><span class="chip">Gratuitos</span>
+            </div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Descripción</div>
+            <div class="box" style="padding:8px 10px;min-height:90px"><div class="line"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Edad</div>
+            <div class="row" style="gap:4px"><span class="chip">All ages</span><span class="chip fill">+18</span><span class="chip">+21</span></div>
+          </div>
+          <div class="col">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Imagen hero</div>
+            <div class="ph" style="height:130px">Arrastra imagen (1600×900)</div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Fecha &amp; hora</div>
+            <div class="row" style="gap:6px">
+              <div class="box" style="flex:1;padding:8px 10px"><b>14 · 06 · 2026</b></div>
+              <div class="box" style="flex:1;padding:8px 10px"><b>20:30</b></div>
+            </div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Puertas</div>
+            <div class="box" style="padding:8px 10px"><b>19:00</b></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Tags</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap">
+              <span class="chip">Reggaetón</span><span class="chip">Latin</span><span class="chip">+</span>
+            </div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Artistas</div>
+            <div class="row" style="gap:4px"><span class="chip">Bad Bunny</span><span class="chip">+ Añadir</span></div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="justify-content:space-between">
+          <button class="btn ghost">Cancelar</button>
+          <button class="btn solid">Siguiente → venue &amp; mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Create · paso 3/4</span><span>precios por zona</span></div>
+      <div class="wf-title">Precios &amp; inventario</div>
+      <div class="wf-body">
+        <div class="row" style="gap:4px;margin-bottom:14px">
+          <span class="chip">1 · Básicos ✓</span>
+          <span class="chip">2 · Venue ✓</span>
+          <span class="chip fill">3 · Precios</span>
+          <span class="chip">4 · Publicar</span>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:12px">
+          <div class="box" style="padding:10px">
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Mapa · Foro Sol</div>
+            <svg viewBox="0 0 300 200" width="100%" height="200">
+              <ellipse cx="150" cy="100" rx="130" ry="80" fill="#fff" stroke="#0f1115"/>
+              <ellipse cx="150" cy="100" rx="60" ry="30" fill="#fafafa" stroke="#0f1115"/>
+              <text x="150" y="104" text-anchor="middle" font-family="JetBrains Mono" font-size="9">CANCHA</text>
+              <path d="M20 100 L90 80 A60 30 0 0 0 90 120 Z" fill="#e8ff3a" stroke="#0f1115"/>
+              <text x="55" y="104" font-family="Inter" font-weight="600" font-size="13">A</text>
+              <path d="M280 100 L210 80 A60 30 0 0 1 210 120 Z" fill="#e0483e" stroke="#0f1115"/>
+              <text x="245" y="104" font-family="Inter" font-weight="600" font-size="13" fill="#fff">B</text>
+              <path d="M150 20 L105 80 A60 30 0 0 1 195 80 Z" fill="#1f4bd8" stroke="#0f1115"/>
+              <text x="150" y="54" font-family="Inter" font-weight="600" font-size="13" fill="#fff" text-anchor="middle">N</text>
+              <path d="M150 180 L105 120 A60 30 0 0 0 195 120 Z" fill="#fff" stroke="#0f1115"/>
+              <text x="150" y="162" font-family="Inter" font-weight="600" font-size="13" text-anchor="middle">S</text>
+            </svg>
+            <div class="tiny">Click en una zona para editar precio</div>
+          </div>
+          <div>
+            <table class="admin">
+              <tr><th>Zona</th><th>Cap.</th><th>Precio</th><th>Liberar</th><th></th></tr>
+              <tr><td><span style="background:#e8ff3a;padding:0 6px;border:1px solid var(--ink)">A</span> Cancha</td><td>5,000</td><td>$2,400</td><td>5,000</td><td><span class="chip">⋯</span></td></tr>
+              <tr><td><span style="background:#e0483e;color:#fff;padding:0 6px">B</span> Gradas VIP</td><td>2,400</td><td>$1,800</td><td>2,400</td><td><span class="chip">⋯</span></td></tr>
+              <tr><td><span style="background:#1f4bd8;color:#fff;padding:0 6px">N</span> Norte</td><td>12,000</td><td>$1,250</td><td>12,000</td><td><span class="chip">⋯</span></td></tr>
+              <tr><td><b>S</b> Sur</td><td>12,000</td><td>$1,250</td><td>8,000</td><td><span class="chip">⋯</span></td></tr>
+              <tr><td>Palcos</td><td>40 × 12</td><td>$28,000</td><td>40</td><td><span class="chip">⋯</span></td></tr>
+            </table>
+            <div class="sp"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Reglas de reventa</div>
+            <div class="row" style="gap:4px;flex-wrap:wrap">
+              <span class="chip fill">Precio máx +40%</span>
+              <span class="chip">Sin reventa</span>
+              <span class="chip">Transferible</span>
+            </div>
+            <div class="sp"></div>
+            <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Fee Transty</div>
+            <div class="row"><span class="chip">5% buyer</span><span class="chip">3% seller</span></div>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="justify-content:space-between">
+          <button class="btn ghost">← Venue</button>
+          <button class="btn solid">Siguiente → publicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 · ADMIN SALES ═══════════ -->
+<section class="section" data-sec="admin-sales">
+  <div class="section-header">
+    <h2 class="section-title">11 · Admin · Ventas</h2>
+    <p class="section-sub">Transacciones, devoluciones, chargebacks, reportes.</p>
+  </div>
+
+  <div class="variants dense">
+    <div class="wf wf-wide">
+      <div class="wf-tag"><span>Sales · transacciones</span><span>tabla</span></div>
+      <div class="wf-title">Transacciones recientes</div>
+      <div class="wf-body">
+        <div class="row" style="gap:6px;margin-bottom:10px">
+          <div class="box" style="flex:1;padding:8px 10px">ID, email, evento…<div class="line thin"></div></div>
+          <span class="chip">Estado ▾</span>
+          <span class="chip">Método ▾</span>
+          <span class="chip fill">Rango fechas ▾</span>
+          <button class="btn ghost">↓ CSV</button>
+        </div>
+        <table class="admin">
+          <tr><th>ID</th><th>Comprador</th><th>Evento</th><th>Zona</th><th>Total</th><th>Método</th><th>Estado</th></tr>
+          <tr><td>#TY-8421</td><td>ana@…</td><td>Bad Bunny</td><td>A · 2</td><td>$2,835</td><td>Visa</td><td><span class="chip accent">Pagado</span></td></tr>
+          <tr><td>#TY-8420</td><td>luis@…</td><td>Rosalía</td><td>B · 1</td><td>$1,034</td><td>SPEI</td><td><span class="chip">Pendiente</span></td></tr>
+          <tr><td>#TY-8419</td><td>maria@…</td><td>Chivas</td><td>B · 3</td><td>$2,817</td><td>Apple</td><td><span class="chip accent">Pagado</span></td></tr>
+          <tr><td>#TY-8418</td><td>k@…</td><td>Escamilla</td><td>Platea A · 2</td><td>$2,520</td><td>OXXO</td><td><span class="chip">Pendiente</span></td></tr>
+          <tr><td>#TY-8417</td><td>pepe@…</td><td>Bad Bunny</td><td>A · 1</td><td>$1,417</td><td>Visa</td><td><span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">Chargeback</span></td></tr>
+          <tr><td>#TY-8416</td><td>lu@…</td><td>Open Mic</td><td>Gral · 2</td><td>$0</td><td>Free</td><td><span class="chip">Check-in</span></td></tr>
+          <tr><td>#TY-8415</td><td>c@…</td><td>Rosalía</td><td>C · 2</td><td>$2,068</td><td>Visa</td><td><span class="chip">Reembolsado</span></td></tr>
+        </table>
+        <div class="sp"></div>
+        <div class="row" style="justify-content:space-between">
+          <div class="tiny">Mostrando 7 de 1,284</div>
+          <div class="row" style="gap:4px"><span class="chip">◀</span><span class="chip">1</span><span class="chip fill">2</span><span class="chip">3</span><span class="chip">▶</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf">
+      <div class="wf-tag"><span>Sales · drill-down</span><span>por evento</span></div>
+      <div class="wf-title">Bad Bunny · desglose</div>
+      <div class="wf-body">
+        <div class="serif" style="font-size:22px;line-height:1.05">Bad Bunny · Most Wanted</div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.08em">14 JUN · FORO SOL · EVENT #42</div>
+        <div class="sp"></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
+          <div class="kpi"><div class="l">Vendidos</div><div class="v">312/31k</div></div>
+          <div class="kpi"><div class="l">GMV</div><div class="v">$421k</div></div>
+          <div class="kpi"><div class="l">Fees</div><div class="v">$26.8k</div></div>
+          <div class="kpi"><div class="l">Reventa</div><div class="v">18%</div></div>
+        </div>
+        <div class="sp"></div>
+        <div class="tiny mono" style="text-transform:uppercase;letter-spacing:.1em">Ventas por zona</div>
+        <div class="col" style="gap:6px;margin-top:4px">
+          <div><div class="tiny">A · Cancha <b style="float:right">$182k</b></div><div class="line" style="background:var(--accent);height:10px;width:90%"></div></div>
+          <div><div class="tiny">B · VIP <b style="float:right">$108k</b></div><div class="line" style="background:var(--red);height:10px;width:55%"></div></div>
+          <div><div class="tiny">N · Norte <b style="float:right">$74k</b></div><div class="line" style="background:var(--blue);height:10px;width:38%"></div></div>
+          <div><div class="tiny">S · Sur <b style="float:right">$57k</b></div><div class="line" style="background:var(--ink);height:10px;width:28%"></div></div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="gap:6px"><button class="btn ghost">↓ Reporte PDF</button><button class="btn accent">Pausar ventas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TWEAKS ═══════════ -->
+<div class="tweaks" id="tweaks">
+  <span class="close" id="tweaksClose">×</span>
+  <h4>Tweaks</h4>
+  <label>Color de acento</label>
+  <div class="swatches" id="accentSwatches">
+    <span class="swatch active" style="background:#e8ff3a" data-c="#e8ff3a"></span>
+    <span class="swatch" style="background:#c6ff3a" data-c="#c6ff3a"></span>
+    <span class="swatch" style="background:#ffde3a" data-c="#ffde3a"></span>
+    <span class="swatch" style="background:#ff6a3c" data-c="#ff6a3c"></span>
+    <span class="swatch" style="background:#1f4bd8" data-c="#1f4bd8"></span>
+    <span class="swatch" style="background:#0f1115" data-c="#0f1115"></span>
+  </div>
+
+  <label>Tipografía display</label>
+  <select id="fontSel">
+    <option value="Instrument Serif">Instrument Serif (actual)</option>
+    <option value="Fraunces">Fraunces</option>
+    <option value="Inter">Inter (sans)</option>
+  </select>
+
+  <label>Cursor custom</label>
+  <select id="cursorSel">
+    <option value="off">Off (nativo)</option>
+    <option value="ticket">Ticket flecha</option>
+    <option value="dot">Punto mínimo</option>
+  </select>
+
+  <label>Velocidad transiciones <span class="mono" id="speedVal">1.0×</span></label>
+  <input type="range" id="speedSel" min="0.3" max="2" step="0.1" value="1">
+
+  <label>Densidad tarjetas</label>
+  <select id="densitySel">
+    <option value="grid3">3 columnas (actual)</option>
+    <option value="grid2">2 columnas</option>
+    <option value="list">Lista</option>
+  </select>
+</div>
+
+<footer>
+  <span>TRANSTY · wireframes v0.2 · elegante &amp; minimal</span>
+  <span>Siguiente: elegir variantes → hi-fi</span>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.section');
+  function activate(name){
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    sections.forEach(s=>s.classList.toggle('active', s.dataset.sec===name));
+    try{ localStorage.setItem('transty_tab', name) }catch(e){}
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+  try{
+    const saved = localStorage.getItem('transty_tab');
+    if(saved && document.querySelector('.tab[data-tab="'+saved+'"]')) activate(saved);
+  }catch(e){}
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#e8ff3a",
+    "font": "Instrument Serif",
+    "cursor": "ticket",
+    "speed": 1,
+    "density": "grid3"
+  }/*EDITMODE-END*/;
+  let tw = {...TWEAK_DEFAULTS};
+
+  function applyTweaks(){
+    document.documentElement.style.setProperty('--accent', tw.accent);
+    document.querySelectorAll('.serif, .section-title, .wf-title').forEach(el=>{
+      el.style.fontFamily = `'${tw.font}', serif`;
+    });
+    document.body.classList.toggle('custom-cursor', tw.cursor!=='off');
+    const cur = document.getElementById('cursor');
+    if(tw.cursor==='dot'){
+      cur.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="${tw.accent}" stroke="#0f1115" stroke-width="1"/></svg>`;
+    } else {
+      cur.innerHTML = `<svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 4 L18 13 L11 15 L9 22 Z" fill="${tw.accent}" stroke="#0f1115" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+    }
+    document.documentElement.style.setProperty('--t-speed', tw.speed);
+    document.getElementById('speedVal').textContent = tw.speed+'×';
+    document.querySelectorAll('.variants').forEach(v=>{
+      if(v.classList.contains('dense')) return;
+      v.style.gridTemplateColumns = tw.density==='grid2' ? 'repeat(2,1fr)' : tw.density==='list' ? '1fr' : 'repeat(3,1fr)';
+    });
+    try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits:tw}, '*') }catch(e){}
+  }
+  applyTweaks();
+
+  document.querySelectorAll('#accentSwatches .swatch').forEach(s=>{
+    s.addEventListener('click',()=>{
+      document.querySelectorAll('#accentSwatches .swatch').forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+      tw.accent = s.dataset.c;
+      applyTweaks();
+    });
+  });
+  document.getElementById('fontSel').addEventListener('change', e=>{ tw.font=e.target.value; applyTweaks(); });
+  document.getElementById('cursorSel').addEventListener('change', e=>{ tw.cursor=e.target.value; applyTweaks(); });
+  document.getElementById('speedSel').addEventListener('input', e=>{ tw.speed=parseFloat(e.target.value); applyTweaks(); });
+  document.getElementById('densitySel').addEventListener('change', e=>{ tw.density=e.target.value; applyTweaks(); });
+
+  const cursor = document.getElementById('cursor');
+  window.addEventListener('mousemove', e=>{ cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; });
+
+  window.addEventListener('message', (e)=>{
+    if(!e.data) return;
+    if(e.data.type==='__activate_edit_mode'){ document.getElementById('tweaks').classList.add('open'); }
+    if(e.data.type==='__deactivate_edit_mode'){ document.getElementById('tweaks').classList.remove('open'); }
+  });
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+  window.addEventListener('keydown', e=>{
+    if(e.key==='t' || e.key==='T'){
+      if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      document.getElementById('tweaks').classList.toggle('open');
+    }
+  });
+  document.getElementById('tweaksClose').addEventListener('click', ()=>{
+    document.getElementById('tweaks').classList.remove('open');
+  });
+
+  // Live loading animation
+  (function(){
+    const svg = document.getElementById('liveSVG');
+    if(!svg) return;
+    const L = document.getElementById('leftArm');
+    const R = document.getElementById('rightArm');
+    const B = document.getElementById('bigTicket');
+    let t0 = performance.now();
+    function tick(now){
+      const speed = parseFloat(document.documentElement.style.getPropertyValue('--t-speed')||1);
+      const dt = ((now - t0)/1000) * speed;
+      const cycle = 4.2;
+      const p = (dt % cycle) / cycle;
+      let lx = 0, rx = 0, ba = 0, la = 1;
+      if(p < 0.30){
+        const k = p/0.30;
+        lx = -320 + 320*k;
+        rx = 320 - 320*k;
+      } else if(p < 0.60){
+        lx = 0; rx = 0;
+      } else if(p < 0.85){
+        const k = (p-0.60)/0.25;
+        lx = -120*k; rx = 120*k;
+        la = 1 - k*0.6;
+        ba = k;
+      } else {
+        lx = -120; rx = 120;
+        la = 0.2;
+        ba = 1;
+      }
+      L.setAttribute('transform', `translate(${lx} 0)`);
+      L.setAttribute('opacity', la);
+      R.setAttribute('transform', `translate(${rx} 0)`);
+      R.setAttribute('opacity', la);
+      B.setAttribute('opacity', ba);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    document.getElementById('replay')?.addEventListener('click',()=>{ t0 = performance.now(); });
+  })();
+</script>
+</body>
+</html>
